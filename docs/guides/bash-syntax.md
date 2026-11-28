@@ -1,8 +1,8 @@
 # A Bash Syntax Guide
 
-Learn the simple, advanced and the weird about the versatile scripting language for server administration and personal automation.
+Learn the simple, advanced and the weird about the versatile scripting language for server administration and personal automation. Things get complicated fast.
 Created on November 27, 2026
-Last updated on November 27, 2026
+Last edited on November 27, 2026
 
 > [!IMPORTANT]
 >
@@ -193,37 +193,37 @@ done
 
 ### For Statements
 
-`For` loops are useful **for** looping over a list/[array](#standard-arrays) of items—
-
-<small>(Or, for those who already know a primary scripting language, useful for [C-style loops](https://example.com)).</small>
+`For` loops are useful **for** looping over a list/[array](#standard-arrays) of items—or, for those who already know another scripting language, useful for [C-style loops](https://www.geeksforgeeks.org/c/c-loops/).
 
 See below for examples of both:
 
-Normal for loop:
+- Normal for loop:
+  ```bash
+  # Loops over each item in an array as expected
+  for item in "${example_array[@]}"; do
+    echo "Recieved item: ${item}"
+  done
+  #
+  # Don't do this:
+  for item in "${example_array[*]}"; do
+    # Depending on a few things, this treats the entire array as 1 string, and sometimes past that will re-split the array using the IFS variable
+  done
+  ```
 
-```bash
-for item in "${example_array[@]}"; do
-	echo "Recieved item: ${item}"
-done
-
-# C-style loop | Defines variable i as 0, and if i is less than the amount of items in the array, add 1 to i.
-for ((i=0; i<"${example_array[@]}"; i++)); do
-	echo "Item number ${i}: ${example_array["${i}"]}"
-done
-
-# Don't do this:
-for item in "${example_array[*]}"; do
-	# Depending on a few things, this treats the entire array as 1 string, and sometimes past that will re-split the array using the IFS variable
-done
-```
+- C-style loop:
+  ```bash
+  # Defines variable i as 0, and if i is less than the amount of items in the array, add 1 to i.
+  for ((i=0; i<"${example_array[@]}"; i++)); do
+    echo "Item number ${i}: ${example_array["${i}"]}"
+  done
 
 ### Case Statements
 
 ### Formatting
 
-So, (*opinion incoming*), statements can be formatted more ways than they should be allowed to unlike Python.
-
-Again, unlike Python, statements can mix and match delimiters—it’s better to see for yourself:
+Formatting in Bash is the complete opposite of pedantic,
+making keeping a codebase kind of a pain.
+Unlike Python, statements can mix and match delimiters—it’s better to see for yourself:
 
 ```bash
 # The below is a crime against humanity, thou who scripts like this shall be ensnared in the fires of hell.
@@ -239,7 +239,9 @@ fi
 
 ### Command Groups
 
-The opening and closing curly brackets `{}` are used to group multiple commands together, and while typically indifferent from running the commands normally, can be used to manipulate an arbitrary group of commands as if they were 1 process—like piping the output of all the commands in a group to another command.
+The opening and closing curly brackets `{}` are used to group multiple commands together,
+and while typically indifferent from running the commands normally,
+can be used to manipulate an arbitrary group of commands as if they were 1 process—like piping the output of all the commands in a group to another command.
 
 > [!NOTE]
 >
@@ -264,7 +266,9 @@ The opening and closing curly brackets `{}` are used to group multiple commands 
 
 Ditto, but `()` opposed to `{}`.
 
-Alike command groups, but with the distinction that everything inside it runs under a new process. A "sub-shell" is ephemeral and will disappear when it finishes. As a result, the following effects can be observed, but note that this is not an exhaustive list:
+Similar command groups but with the distinction that everything inside it runs under a new process.
+A "sub-shell" is ephemeral and will disappear when it finishes.
+As a result, the following effects can be observed, but note that this is not an exhaustive list:
 
 - Changes in variables (*including creation and deletion* ) will not trickle up to the parent shell.
 - Changes in variables (*including creation and deletion*) in the parent will not trickle down to the sub-shell *post-creation* of the sub-shell.
@@ -362,10 +366,9 @@ The opening angle bracket `<` feeds data into the command to the left from the f
 while read -r line; do
 	echo "Line recieved: ${line}"
 done <'data.txt'
-
 ```
 
-( *Yes, a `while` loop counts as a "command"* )
+This is also a good time to mention, anything in Bash is a command—even a while loop.
 
 ### Here-string
 

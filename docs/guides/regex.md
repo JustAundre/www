@@ -1,8 +1,8 @@
 # Regex Crash Course
 
-Learn the syntax behind the versatile text filtering engine that powers many things in my own code; regex is the road for powerful string manipulation.
+Learn the syntax behind the versatile text filtering engine that powers many things in my own code; regex is the road for powerful string manipulation. If you're looking to test your regex, try [Regex101](https://regex101.com).
 Created on November 28, 2026
-Last updated on November 28, 2026
+Last edited on November 28, 2026
 
 ## Anchors
 
