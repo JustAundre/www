@@ -1,21 +1,20 @@
 # Regex Crash Course
 
-Created on November 27, 2026
-Last updated on November 27, 2026
+Learn the syntax behind the versatile text filtering engine that powers many things in my own code; regex is the road for powerful string manipulation.
+Created on November 28, 2026
+Last updated on November 28, 2026
 
 ## Anchors
 
-`^` - Notates the absolute start of a line
+`^` - Match the absolute start of a line
 
-`$` - Notates the absolute end of a line
+`$` - Match the absolute end of a line
 
 ## Conditioners
 
-> [!NOTE]
->
-> The `|` symbol you see between the 1st and 2nd square bracket group is known as a *vertical pipe* and can be entered by pressing `[SHIFT]` + `\` simultaneously on your keyboard in most cases.
-
-`|` - Conditions "OR"; for example, `a|b` is "a OR b".
+`|`, a vertical pipe. Conditions "OR".
+  - `a|b` translates to "*a OR b*".
+  - The `|` symbol usually can be typed by simultaneously pressing `[SHIFT]` + `\`.
 
 ## Basic Selectors
 
@@ -26,57 +25,57 @@ Last updated on November 27, 2026
 
 > [!NOTE]
 >
-> Selectors with a **`!!!`** after them can be capitalized to invert their meaning;
-> i.e. `\S` matches any *non*-whitespace character.
+> Avoid using `[A-z]` as it it contains non-alphabetical characters between uppercase `Z` and lowercase `a`.
+> Also avoid using `[a-Z]` because lowercase characters come *after* uppercase characters in the ASCII table.
 
-`.` - That's a period, it matches all characters with the sole exception of a newline.
+`[` and `]` - Open and close a "*character set*": match a set of characters.
+  - `[x1@]` - Match a character that is x, 1 or @.
+  - `[^x1@]` - Match any character that is NOT x, 1 or @.
+  - `[a-z]` - Match any lowercase character a through z.
+  - `[A-Z]` - Match any uppercase character A through Z.
+  - `[0-9]` - Match any numerical character 0 through 9.
+  - `[a-z0-9]` - You can do multiple sets in a character set.
 
-`\s` - **`!!!`** A backslashed lowercase `s` which matches all *whitespace* characters.
+`.` - A period.
+  - Match all characters with the sole exception of a newline.
 
-`\w` - **`!!!`** A backslashed lowercase `w` and is the equivalent of `[a-zA-Z0-9_]` which matches any character that is a standard English alphabetical character, a number, or underscore `_`.
+`\s` - A backslashed lowercase `S`.
+  - Match all *whitespace* characters. Capitalize to match all non-whitespace.
 
-`\d` - **`!!!`** A backslashed lowercase `d` and is the equivalent of `[0-9]` which matches any character which is a number.
+`\w` - A backslashed lowercase `W`, indifferent to `[a-zA-Z0-9_]`.
+  - Match a character of the standard English alphabetic, a number or underscore `_`.
+  - Capitalize to match anything that doesn't match the preceding criteria.
 
-`\b` - **`!!!`** Indicates a word boundary; used to look for the explicit end or start of a word usually.
+`\d` - A backslashed lowercase `D`.
+  - Match any digit, similar to `[0-9]`.
+  - Capitalize to match non-digits.
 
-- Example: `\bTEST\b` matches exactly the word `TEST` with no other word characters around it.
-
-`[` and `]` - Notates the start and end of a *"range"*.
-
-`[x1@]` - Match a character that is x, 1 or @.
-
-`[^x1@]` - Match any character that is NOT x, 1 or @.
-
-`[a-z]` - Match any lowercase character a through z.
-
-`[A-Z]` - Match any uppercase character A through Z.
-
-> [!NOTE]
->
-> You usually avoid using `[A-z]` as it it contains non-alphabetical characters between uppercase `Z` and lowercase `a`.
-> You also avoid using `[a-Z]` because lowercase characters come *after* uppercase characters in the ASCII table.
-
-`[0-9]` - Match any numerical character 0 through 9.
-
-`[a-z1-3]` - You can do multiple ranges in a square bracket group.
+`\b` A backslashed lowercase `B`.
+  - Match a word boundary; where a word starts and ends.
+  - `\bTEST\b`: match the word `TEST` with no surrounding word-type characters.
 
 `(` and `)` - Notates the start and end of a capturing group—good for isolating tokens and readability, especially when using the OR conditioner.
-  - Example: `(^[abc]|[xyz]$)` matches any string which starts with a, b or c... OR matches any string ending in x, y or z.
+  - `(^[abc]|[xyz]$)`: match strings starting with a, b or c OR match any string ending in x, y or z.
 
 ## Quantifiers
 
-`?` - 1 or none of the preceding selector.
-
 `{n₁,n₂}` - `n₁` to `n₂` amounts of the preceding selector, where `n₁` and `n₂` are *non-negative integers*.
+  - `a{1,3}`: match lowercase A 1 to 3 times.
+  - `abc{1,3}`: match lowercase C 1 to 3 times.
+  - `(abc){1,3}`: match all-lowercase "abc" 1 to 3 times.
+
+`?` - 1 or none of the preceding selector.
+  - Indifferent to `{0,1}`.
+  - `ab?c`: match "a", optionally "b" and "c".
 
 ### Greedy Quantifiers
 
-> [!NOTE]
+> [!TIP]
 >
-> These guys like to take as much as possible.
->
-> Say if you wanted everything up until the **first** forward slash `/`, you would *not* use `.+/`.
-> You would either use `[^/]+`, which selects anything that isn't a forward slash or `.+?/`; which selects the fewest amount of any characters preceding a forward slash.
+> Want to match everything up until the **first** forward slash `/`?
+> Do **not** use `.*/`: matches everything until the last `/`.
+> Use `.*?/`: matches everything until the first slash.
+> TL;DR: the `?` quantifier takes the greedy out of greedy quantifiers.
 
 `*` - None to infinite amounts of the preceding selector.
 
