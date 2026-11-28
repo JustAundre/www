@@ -17,7 +17,6 @@ while IFS=$'\n' read -r -d '~' 'metadata[title]' 'metadata[degree]' 'metadata[ow
 	metadata['source_url']="$(jq -r '.html_url' <<<"${response}")"
 	metadata['stargazers_count']="$(jq -r '.stargazers_count' <<<"${response}")"
 	metadata['license_name']="$(jq -r '.license.name' <<<"${response}")"
-	metadata['license_url']="$(jq -r '.license.url' <<<"${response}")"
 	#
 	# Construct Wiki URL
 	metadata['wiki_url']="/docs?q=projects/${metadata['repo']}/Home.md"
