@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Vollkorn');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/vollkorn@5.3.0/index.css');
 
 @property --accent-hue {
 	syntax: '<number>';
