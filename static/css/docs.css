@@ -1,15 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=Vollkorn');
+
 @property --accent-hue {
 	syntax: '<number>';
 	initial-value: 90;
 	inherits: true;
-}
-
-@font-face {
-	font-style: normal;
-	font-weight: normal;
-	src: url('/static/fonts/Vollkorn-Regular.ttf') format('truetype');
-	font-family: 'Vollkorn';
-	font-display: swap;
 }
 
 :root {
