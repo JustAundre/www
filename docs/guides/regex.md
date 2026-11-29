@@ -1,8 +1,12 @@
-# Regex Crash Course
-
-Learn the syntax behind the versatile text filtering engine that powers many things in my own code; regex is the road for powerful string manipulation. If you're looking to test your regex, try [Regex101](https://regex101.com).
-Created on November 28, 2026
+<!--
+280
+Learn the syntax behind the versatile text filtering engine that powers many things in my own code; regex is the road for powerful string manipulation.
+If you're looking to test your regex, try [**Regex101**](https://regex101.com)!
+Written on November 28, 2026
 Last edited on November 28, 2026
+-->
+
+# Regex Crash Course
 
 ## Anchors
 
@@ -21,7 +25,7 @@ Last edited on November 28, 2026
 > [!IMPORTANT]
 >
 > You need to escape certain special characters that Regex usually interprets with *backslashes* `\` to interpret them literally (i.e. `\.` matches a literal period)
-> such as parenthesis `()`, square brackets `[]`, curly brackets `{}`, the up caret `^`, or a literal backslash `\`, etc.
+> such as parenthesis `()`, square brackets `[]`, curly brackets `{}`, the up caret `^`, a backslash `\`, etc.
 
 > [!NOTE]
 >

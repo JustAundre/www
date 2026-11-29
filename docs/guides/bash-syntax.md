@@ -1,8 +1,12 @@
-# A Bash Syntax Guide
-
-Learn the simple, advanced and the weird about the versatile scripting language for server administration and personal automation. Things get complicated fast.
+<!--
+150
+Learn the simple, advanced and **the weird** about the versatile scripting language for server administration and personal automation.
+Things get complicated fast—*really fast*.
 Created on November 27, 2026
-Last edited on November 27, 2026
+Last edited on November 28, 2026
+-->
+
+# A Bash Syntax Guide
 
 > [!IMPORTANT]
 >
@@ -70,9 +74,13 @@ read -rp "A clean combination of -r and -p for the read command!"
 
 ## The Shebang
 
-You can append the `.sh` or `.bash` extension to the end of your script, but that's for *you* to use to identify, not for the system to use the correct interpreter.
+You can append the `.sh` or `.bash` extension to the end of your script,
+but that's for *you* to use to identify,
+not for the system to use the correct interpreter.
 
-That honor goes to the *shebang* , a line which is unconditionally placed at the very 1st line, which dictates what interpreter is to be used.
+That honor goes to the *shebang* ,
+a line which is unconditionally placed at the very 1st line,
+which states what interpreter is to be used when interpreting the file.
 
 ```bash
 #!/usr/bin/bash
@@ -83,7 +91,7 @@ The above shebang is really common, though more likely you'll want to use this:
 
 ```bash
 #!/usr/bin/env bash
-echo 'This shebang does almost the same thing, except Bash can be anywhere in the ${PATH} that isn't /usr/bin/bash'
+echo "This shebang does almost the same thing, except Bash can be anywhere in the ${PATH} that isn't /usr/bin/bash"
 ```
 
 It's more flexible.
@@ -270,8 +278,8 @@ Similar command groups but with the distinction that everything inside it runs u
 A "sub-shell" is ephemeral and will disappear when it finishes.
 As a result, the following effects can be observed, but note that this is not an exhaustive list:
 
-- Changes in variables (*including creation and deletion* ) will not trickle up to the parent shell.
-- Changes in variables (*including creation and deletion*) in the parent will not trickle down to the sub-shell *post-creation* of the sub-shell.
+- Changes in variables (*including creation and deletion*) will not trickle up to the parent shell.
+- Changes in variables (*including creation and deletion*) in the parent will not trickle down to the sub-shell after the sub-shell has already been made.
 
 Here's an example:
 
