@@ -24,7 +24,6 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: "update(): bump wiki submodules."
-          file_pattern: "*.md"
 
       - name: Regenerate indexes
         run: |
