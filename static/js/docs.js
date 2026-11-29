@@ -28,12 +28,12 @@ async function statusChk(url) {
 }
 
 indexToggleButton.addEventListener('click', () => {
-	if (blog.classList.contains('active')) {
-		blog.classList.remove('active');
-		index.classList.add('active');
+	if (blog.hasAttribute('hidden')) {
+		index.setAttribute('hidden', '');
+		blog.removeAttribute('hidden');
 	} else {
-		blog.classList.add('active');
-		index.classList.remove('active');
+		blog.setAttribute('hidden', '');
+		index.removeAttribute('hidden');
 	}
 });
 
@@ -75,7 +75,7 @@ indexToggleButton.addEventListener('click', () => {
 				targetHeading.scrollIntoView();
 			}
 		}
-		blog.classList.add('active')
+		index.setAttribute('hidden', '')
 	} catch (error) {
 		console.error(error);
 	}
