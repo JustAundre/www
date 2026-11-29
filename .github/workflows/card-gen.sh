@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
-cd static/html/cards || exit 1
+GITHUB_WORKSPACE="$(git rev-parse --show-toplevel)"
+cd "${GITHUB_WORKSPACE}/static/html/cards" || exit 1
 rm -- *.html
-declare -r template="$(<templates/projects.html)"
+template="$(<templates/projects.html)"
 declare -A metadata
 while IFS=$'\n' read -r -d '~' 'metadata[title]' 'metadata[degree]' 'metadata[owner]' 'metadata[repo]'; do
 	# Fetch external metadata
@@ -22,8 +23,7 @@ while IFS=$'\n' read -r -d '~' 'metadata[title]' 'metadata[degree]' 'metadata[ow
 	metadata['wiki_url']="/docs?q=projects/${metadata['repo']}/Home.md"
 	#
 	# Fill out template
-	tmp="${template}"
-	tmp="${tmp/'DEGREE'/"${metadata['degree']}"}"
+	tmp="${template/'DEGREE'/"${metadata['degree']}"}"
 	tmp="${tmp/'TITLE'/"${metadata['title']}"}"
 	tmp="${tmp/'SOURCE_URL'/"${metadata['source_url']}"}"
 	tmp="${tmp/'WIKI_URL'/"${metadata['wiki_url']}"}"
@@ -35,3 +35,31 @@ while IFS=$'\n' read -r -d '~' 'metadata[title]' 'metadata[degree]' 'metadata[ow
 	echo "${tmp}" >>"projects.html"
 	echo "i: reached end of card (re)generation for project ${metadata['title']@Q}."
 done <metadata/projects.txt
+
+template="$(<templates/guides.html)"
+declare -A metadata
+while IFS='' read -r -d '' document; do
+	# Parse metadata
+	mapfile -t lines < <(head -n 9 "${document}")
+	metadata['degree']="${lines[1]}"
+	metadata['description']="${lines[2]}"
+	metadata['subtext']="${lines[3]}"
+	metadata['release_msg']="${lines[4]}"
+	metadata['edit_msg']="${lines[5]}"
+	metadata['title']="${lines[8]:2}"
+	metadata['url']="/docs?q=${document/"${GITHUB_WORKSPACE}/docs/"/''}"
+	echo "i: confirmed reception of guide ${metadata['title']@Q}."
+	#
+	# Fill out template
+	tmp="${template/'DEGREE'/"${metadata['degree']}"}"
+	tmp="${tmp/'TITLE'/"${metadata['title']}"}"
+	tmp="${tmp/'URL'/"${metadata['url']}"}"
+	tmp="${tmp/'RELEASE_MSG'/"${metadata['release_msg']}"}"
+	tmp="${tmp/'EDIT_MSG'/"${metadata['edit_msg']}"}"
+	tmp="${tmp/'DESCRIPTION'/"${metadata['description']}"}"
+	tmp="${tmp/'SUBTEXT'/"${metadata['subtext']}"}"
+	#
+	# Export to file
+	echo "${tmp}" >>"guides.html"
+	echo "i: reached end of card (re)generation for guide ${metadata['title']@Q}."
+done < <(find "${GITHUB_WORKSPACE}/docs/guides" -mindepth 1 -type f -name '*.md' -print0)

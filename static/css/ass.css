@@ -170,6 +170,21 @@ main {
 	>* {
 		scroll-snap-align: start;
 	}
+	>.guide-card {
+		margin: auto;
+		background: linear-gradient(to bottom,
+				var(--bg-3) 0%,
+				var(--bg-1) 100%);
+		padding: 1em;
+		width: 24em;
+		height: fit-content;
+		border: 2px dashed var(--accent);
+		border-radius: 1em;
+
+		[data-motion="true"] & {
+			transition: box-shadow 100ms linear;
+		}
+	}
 	>.project-card {
 		margin: auto;
 		background: linear-gradient(
@@ -181,6 +196,7 @@ main {
 		width: 24em;
 		height: fit-content;
 		border: 2px dashed var(--accent);
+		border-radius: 1em;
 		[data-motion="true"] & {
 			transition: box-shadow 100ms linear;
 		}
