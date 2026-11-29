@@ -17,7 +17,8 @@ mkindex() {
 		path="${path#./}"
 		path="${path#*_}"
 		path="${path#*/}"
-		echo "${space}- [${basename}](\"/docs?q=${path}\")"
+		path="${path// /'%20'}"
+		echo "${space}- [${basename}](/docs?q=${path})"
 	done < <(find "${dir}" -mindepth 1 -maxdepth 1 -type f -name '*.md' -print0)
 	#
 	# Process subdirectories
