@@ -1,5 +1,6 @@
-@import url('https://unpkg.com/lucide-static/font/lucide.css');
-@import url('https://fonts.googleapis.com/css2?family=Ubuntu&family=Cascadia+Code');
+@import url('https://unpkg.com/lucide-static/font/lucide.css@1.84.0');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/ubuntu/index.css');
+@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/cascadia-code/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic/index.css');
 @import url('/static/css/reset.css');
 
