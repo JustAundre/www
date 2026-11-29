@@ -62,4 +62,4 @@ while IFS='' read -r -d '' document; do
 	# Export to file
 	echo "${tmp}" >>"guides.html"
 	echo "i: reached end of card (re)generation for guide ${metadata['title']@Q}."
-done < <(find "${GITHUB_WORKSPACE}/docs/guides" -mindepth 1 -type f -name '*.md' -print0)
+done < <(find "${GITHUB_WORKSPACE}/docs/guides" -mindepth 1 -type f -name '*.md' -print0 | sort)
