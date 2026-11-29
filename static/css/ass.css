@@ -180,13 +180,7 @@ main {
 		padding: 1em;
 		width: 24em;
 		height: fit-content;
-		border-style: solid;
-		border-image: linear-gradient(
-			to bottom,
-			var(--accent) 0%,
-			transparent 100%
-		) 1 / 2 1 0 1;
-		border-bottom: none;
+		border: 2px dashed var(--accent);
 		[data-motion="true"] & {
 			transition: box-shadow 100ms linear;
 		}
