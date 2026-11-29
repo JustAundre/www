@@ -125,7 +125,7 @@ main, footer {
 	translate: 0 128px;
 }
 
-main.active, main.active ~ footer {
+main:not([hidden]), main:not([hidden]) ~ footer {
 	transition:
 		opacity 1s ease,
 		translate 1.5s ease,
@@ -136,8 +136,8 @@ main.active, main.active ~ footer {
 }
 
 @starting-style {
-  main.active,
-  main.active ~ footer {
+  main:not([hidden]),
+  main:not([hidden]) ~ footer {
 	opacity: 0;
 	translate: 0 128px;
   }
