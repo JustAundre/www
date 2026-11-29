@@ -24,7 +24,7 @@ function commitConfig() {
 
 	root.setAttribute('data-theme', theme);
 	root.setAttribute('data-motion', motion);
-	document.body.setAttribute('data-dyslexic', dyslexic);
+	root.setAttribute('data-dyslexic', dyslexic);
 	localStorage.setItem('userConfig', JSON.stringify(config));
 }
 
