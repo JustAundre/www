@@ -18,7 +18,7 @@ for (const activeTab of tabs) {
 			for (const card of cardsGrid.querySelectorAll('.divergent-accent')) {
 				card.addEventListener('mouseenter', () => {
 					if (root.getAttribute('data-motion') == 'true') {
-						root.setAttribute('style', project.getAttribute('style'));
+						root.setAttribute('style', card.getAttribute('style'));
 					}
 				});
 				card.addEventListener('mouseleave', () => {

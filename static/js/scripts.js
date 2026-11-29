@@ -32,6 +32,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 	response = await fetch('/static/html/config-menu.html')
 	configMenu.innerHTML = await response.text()
 	document.body.prepend(configMenu);
+	document.querySelector('#enter-site').addEventListener('click', () => {
+		commitConfig()
+	});
 	toggleTheme = document.querySelector('#toggle-theme');
 	toggleMotion = document.querySelector('#toggle-motion');
 	toggleDyslexic = document.querySelector('#toggle-dyslexic');
