@@ -51,7 +51,7 @@ html,
 
 a {
 	color: var(--text-1);
-	&[href*="."]::after {
+	&[href*="://"]::after {
 		content: "\e0b9";
 		font-family: "lucide";
 		font-style: normal;
