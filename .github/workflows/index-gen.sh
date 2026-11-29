@@ -3,7 +3,7 @@ source="${1}"
 output_dir="${2}"
 indenter="${3}"
 mkindex() {
-	# mktoc - (M)a(k)e (T)able (o)f (C)ontents
+	# mkindex - (M)a(k)e index
 	local dir="${1:-.}" indent="${2:-0}" space='' path='' basename='' i=0
 	#
 	# Process markdown files in the current directory
