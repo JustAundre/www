@@ -2,7 +2,7 @@
 150
 Learn the simple, advanced and **the weird** about the versatile scripting language for server administration and personal automation.
 Things get complicated fast—*really fast*.
-Created on November 27, 2026
+Written on November 27, 2026
 Last edited on November 28, 2026
 -->
 
