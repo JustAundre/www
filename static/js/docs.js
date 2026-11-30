@@ -9,6 +9,8 @@ marked.use(window.markedAlert.default ? window.markedAlert.default() : window.ma
 // Sanitization configurations
 const sanitizer = new Sanitizer();
 sanitizer.allowAttribute('class');
+sanitizer.allowAttribute('data-language');
+sanitizer.allowAttribute('id');
 //
 // Query validation function
 async function statusChk(url) {
