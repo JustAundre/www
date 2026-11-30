@@ -178,6 +178,8 @@ main {
 		scroll-snap-align: start;
 	}
 	>.guide-card {
+		display: flex;
+		flex-direction: column;
 		margin: auto;
 		background: linear-gradient(to bottom,
 				var(--bg-3) 0%,
@@ -193,6 +195,8 @@ main {
 		}
 	}
 	>.project-card {
+		display: flex;
+		flex-direction: column;
 		margin: auto;
 		background: linear-gradient(
 			to bottom,
