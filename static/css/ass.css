@@ -141,13 +141,13 @@ main {
 				transform: translateX(3ex);
 			}
 			&:active,
-			&[data-active] {
+			&[aria-current] {
 				border-image: linear-gradient(to right, var(--accent), transparent 70%) 0 0 1 0;
 			}
 			&:active::before,
-			&[data-active]::before,
+			&[aria-current]::before,
 			&:active::after,
-			&[data-active]::after {
+			&[aria-current]::after {
 				content: '\e2cc';
 				opacity: 1;
 			}

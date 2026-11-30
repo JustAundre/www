@@ -4,15 +4,15 @@ const tabs = document.querySelectorAll('#tab-list > .sidebar-tab'),
 for (const activeTab of tabs) {
 	activeTab.addEventListener('click', () => {
 		for (const tab of tabs) {
-			tab.removeAttribute('data-active');
+			tab.removeAttribute('aria-current');
 		}
-		activeTab.setAttribute('data-active', '');
+		activeTab.setAttribute('aria-current', '');
 		//
 		// Switch out displayed cards to match the active sidebar tab
 		(async function() {
 			const response = await fetch(`/static/html/cards/${activeTab.getAttribute('data-directory')}.html`),
 				html = await response.text();
-			cardsGrid.innerHTML = html
+			cardsGrid.innerHTML = html;
 			//
 			// Apply divergent accent color of hovered project card to whole page
 			for (const card of cardsGrid.querySelectorAll('.divergent-accent')) {
@@ -30,4 +30,4 @@ for (const activeTab of tabs) {
 }
 //
 // Activate the Projects sidebar tab on load
-document.querySelector('[data-directory="projects"]').click()
+document.querySelector('[data-directory="projects"]').click();
