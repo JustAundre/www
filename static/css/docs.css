@@ -22,7 +22,7 @@
 	--base-size-16: 1rem;
 	--base-size-24: 1.5rem;
 	--base-text-weight-medium: 500;
-	--font-stack-docs: Vollkorn, Palatino, Times;
+	--font-stack-docs: "Vollkorn Variable", Palatino, Times;
 }
 
 [data-theme="light"]:root {
