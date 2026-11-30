@@ -187,12 +187,23 @@ main {
 			var(--bg-1) 100%
 		);
 		padding: 1em;
-		width: 20em;
+		width: 16em;
 		height: fit-content;
-		min-height: 20em;
+		min-height: 24em;
 		border: 2px solid var(--bg-2);
 		border-right-style: dashed;
 		border-bottom-width: 1.5em;
+
+		@media (orientation: portrait),
+		(max-width: 56em) {
+			width: 90%;
+			padding: 1em;
+		}
+		@media (max-width: 24em) {
+			width: 100%;
+			min-height: unset;
+			border: 2px solid var(--bg-2);
+		}
 
 		>.description,
 		>.postscript {
