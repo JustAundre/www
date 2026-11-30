@@ -1,4 +1,4 @@
-@import url('https://unpkg.com/lucide-static/font/lucide.css@1.84.0');
+@import url('https://unpkg.com/lucide-static@1.84.0/font/lucide.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/ubuntu/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/cascadia-code/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic/index.css');
@@ -66,7 +66,7 @@ a {
 
 html {
 	--font-stack-base: Ubuntu, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-	--font-stack-mono: "Cascadia Code", ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
+	--font-stack-mono: "Cascadia Code Variable", ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
 	--font-stack-dyslexic: 'OpenDyslexic', 'Comic Sans MS', 'Comic Sans', 'Open Sans', 'Helvetica Neue', sans-serif;
 	font-family: var(--font-stack-base);
 	&[data-motion="true"] {
