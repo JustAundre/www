@@ -181,14 +181,23 @@ main {
 		display: flex;
 		flex-direction: column;
 		margin: auto;
-		background: linear-gradient(to bottom,
-				var(--bg-3) 0%,
-				var(--bg-1) 100%);
+		background: linear-gradient(
+			to bottom,
+			var(--bg-3) 0%,
+			var(--bg-1) 100%
+		);
 		padding: 1em;
-		width: 24em;
+		width: 20em;
 		height: fit-content;
-		border: 2px dashed var(--accent);
-		border-radius: 1em;
+		min-height: 20em;
+		border: 2px solid var(--bg-2);
+		border-right-style: dashed;
+		border-bottom-width: 1.5em;
+
+		>.description,
+		>.postscript {
+			margin-top: auto;
+		}
 
 		[data-motion="true"] & {
 			transition: box-shadow 100ms linear;
