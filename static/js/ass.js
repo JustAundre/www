@@ -13,6 +13,7 @@ for (const activeTab of tabs) {
 			const response = await fetch(`/static/html/cards/${activeTab.getAttribute('data-directory')}.html`),
 				html = await response.text();
 			cardsGrid.innerHTML = html;
+			cardsGrid.setAttribute('data-directory', activeTab.getAttribute('data-directory'));
 			//
 			// Apply divergent accent color of hovered project card to whole page
 			for (const card of cardsGrid.querySelectorAll('.divergent-accent')) {
