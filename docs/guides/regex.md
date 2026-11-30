@@ -2,8 +2,8 @@
 280
 Learn the syntax behind the versatile text filtering engine that powers many things in my own code; regex is the road for powerful string manipulation.
 If you're looking to test your regex, try [**Regex101**](https://regex101.com)!
-Written on November 28, 2026
-Last edited on November 28, 2026
+November 28, 2026
+November 29, 2026
 -->
 
 # Regex Crash Course
