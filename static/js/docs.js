@@ -75,7 +75,6 @@ indexToggleButton.addEventListener('click', () => {
 				targetHeading.scrollIntoView();
 			}
 		}
-		index.setAttribute('hidden', '')
 	} catch (error) {
 		console.error(error);
 	}
