@@ -33,7 +33,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 	configMenu.innerHTML = await response.text()
 	document.body.prepend(configMenu);
 	document.querySelector('#enter-site').addEventListener('click', () => {
-		commitConfig()
+		commitConfig();
 	});
 	toggleTheme = document.querySelector('#toggle-theme');
 	toggleMotion = document.querySelector('#toggle-motion');

@@ -1,5 +1,5 @@
 // Handle active states for sidebar tabs
-const tabs = document.querySelectorAll('#tab-list > .sidebar-tab'),
+const tabs = document.querySelectorAll('[aria-label="Sections"]>.sidebar-tab'),
 	cardsGrid = document.querySelector('#cards-grid');
 for (const activeTab of tabs) {
 	activeTab.addEventListener('click', () => {
