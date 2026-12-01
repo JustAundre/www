@@ -64,11 +64,9 @@ a {
 	color: var(--text-1);
 	&[href*="://"]::after {
 		content: "\e0b9";
-		font-family: "lucide";
-		font-style: normal;
-		font-weight: normal;
 		display: inline-block;
 		margin-left: .25em;
+		font-family: "lucide", sans-serif;
 		vertical-align: middle;
 	}
 	&:hover,

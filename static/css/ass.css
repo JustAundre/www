@@ -165,7 +165,7 @@ main {
 	flex-shrink: 0;
 	flex-direction: row;
 	flex-wrap: wrap;
-	justify-content: safe center;
+	justify-content: center;
 	gap: 1em;
 	isolation: isolate;
 	width: 70%;
@@ -180,12 +180,11 @@ main {
 	>.card {
 		display: flex;
 		flex-direction: column;
-		margin: auto;
+		margin: auto 0;
 	}
 	&[data-directory="projects"]>.card {
 		display: flex;
 		flex-direction: column;
-		margin: auto;
 		background: linear-gradient(
 			to bottom,
 			var(--bg-3) 0%,
