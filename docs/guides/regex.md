@@ -1,6 +1,6 @@
 <!--
 280
-Learn the syntax behind the versatile text filtering engine that powers many things in my own code; regex is the road for powerful string manipulation.
+Learn the syntax behind the versatile text selection engine that powers many of my projects behind the scenes.
 If you're looking to test your regex, try [**Regex101**](https://regex101.com)!
 November 28, 2026
 November 29, 2026
