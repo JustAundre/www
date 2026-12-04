@@ -223,6 +223,10 @@ a {
 	color: var(--info);
 }
 
+img {
+	margin: 0 auto;
+}
+
 a img {
 	border: none;
 }

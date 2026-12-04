@@ -11,6 +11,8 @@ const sanitizer = new Sanitizer();
 sanitizer.allowAttribute('class');
 sanitizer.allowAttribute('data-language');
 sanitizer.allowAttribute('id');
+sanitizer.allowAttribute('src');
+sanitizer.allowElement('img');
 //
 // Query validation function
 async function statusChk(url) {
