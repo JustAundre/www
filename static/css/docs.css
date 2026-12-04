@@ -310,16 +310,16 @@ pre tt {
 		align-items: center;
 	}
 	&.markdown-alert-note {
-		--accent-hue: 210;
+		--accent-hue: 250;
 	}
 	&.markdown-alert-important {
-		--accent-hue: 260;
+		--accent-hue: 320;
 	}
 	&.markdown-alert-warning {
 		--accent-hue: 65;
 	}
 	&.markdown-alert-tip {
-		--accent-hue: 125;
+		--accent-hue: 140;
 	}
 	&.markdown-alert-alert {
 		--accent-hue: 0;
