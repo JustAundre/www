@@ -91,4 +91,7 @@ indexToggleButton.addEventListener('click', () => {
 	} catch (error) {
 		console.error(error);
 	}
+	for (const alert of document.querySelectorAll('.markdown-alert')) {
+		alert.classList.add('divergent-accent');
+	}
 })();
