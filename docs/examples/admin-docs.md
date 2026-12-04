@@ -28,7 +28,7 @@ All scenario servers reside on the LAN segment `192.168.1.0/24` behind OpnSense 
 
 | Server              | Direction | Port/Service | IP:Port            | Action | Rationale                                                    |
 | ------------------- | --------- | ------------ | ------------------ | ------ | ------------------------------------------------------------ |
-| All                 | In        | ALL          | Any:Any            | ❌      | Default Deny: Blocks all traffic not explicitly permitted, starting from 0 means only what you intend gets through. |
+| All                 | In        | ALL          | Any:Any            | ❌      | Starting from 0 means only what you intend gets through.     |
 | All Windows servers | In        | RDP          | Any:Any            | ✅      | Required per the scenario.                                   |
 | All Windows servers | In        | Netlogon     | Any:Any            | ✅      | Implicitly required per the scenario (for service functionality). |
 | DB                  | In        | MSSQL        | Any:Any            | ✅      | Required per the scenario.                                   |
@@ -57,6 +57,7 @@ All scenario servers reside on the LAN segment `192.168.1.0/24` behind OpnSense 
 | ALL    | User  | Guest         | Disabled                       | Ditto, but cannot be deleted so opted for disabling.         |
 | AD     | Group | Domain Users  | Removed from **Domain Admins** | Application of the Principle of Least Privilege              |
 | RDP    | User  | backup_admin  | Deleted                        | Unidentified, likely unsafe to keep.                         |
+| DB | SQL User | cdc | Changed password | Default credentials do not meet complexity standards and are likely known. |
 
 ## Software Changes
 
@@ -77,4 +78,5 @@ All scenario servers reside on the LAN segment `192.168.1.0/24` behind OpnSense 
 | WWW    | Website Code                      | Added anti-forgery tokens.                                   | To prevent CSRF.                                             |
 | WWW    | Website Code                      | Removed vulnerable packages.                                 | To reduce attack surface.                                    |
 | WWW    | Website Code                      | Switched channel to “Production”.                            | To prevent unauthorized access from debugging tools when on “Development” channel. |
+| ALL    | SMB Signing                       | Enabled.                                                     | SMB Signing ensures data being received via the SMB protocol is genuine and has remained not tampered with. |
 |        |                                   |                                                              |                                                              |
