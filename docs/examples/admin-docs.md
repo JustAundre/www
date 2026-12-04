@@ -14,11 +14,6 @@
 
 ## Network Layout
 
-> [!NOTE]
->
-> `192.168.1.0/24` is the LAN.
-> `199.100.16.100` is the Proxy/Blue VPN IP
-
 OpnSense acts as the perimeter firewall between the ISEAGE competition network & all internal servers.
 
 All scenario servers reside on the LAN segment `192.168.1.0/24` behind OpnSense `64.5.53.1`/`192.168.1.1`.
