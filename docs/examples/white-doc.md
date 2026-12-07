@@ -10,10 +10,6 @@
 
 ![Team Logo](./assets/Team%20Logo.png)
 
-## Table of Contents
-
-[TOC]
-
 ## Glossary
 
 **Ditto**: “a repeat of the above…”

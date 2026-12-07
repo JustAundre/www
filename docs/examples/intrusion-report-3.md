@@ -17,11 +17,7 @@ Simply put, the port spraying from the past 2 reports is still occurring:
 ![image-20261205132629100](./assets/image-20261205132629100.png)
 ![image-20261205132951535](./assets/image-20261205132951535.png)
 
-The above images show various ports on various IPs being sprayed.
-A majority of them are focused around well-known services but a good chunk are also firing at random high-range ports,
-with no globally assigned service.
-We speculate that Red Team is starting to ramp up the broadness of their scans,
-as none of their previous ones have worked—backed by our evident unimpaired uptime and service functionality.
+The above images show various ports on various IPs being sprayed. A majority of them are focused around well-known services but a good chunk are also firing at random high-range ports, with no globally assigned service. We speculate that Red Team is starting to ramp up the broadness of their scans, as none of their previous ones have worked—backed by our evident unimpaired uptime and service functionality.
 
 ## Normal Traffic & Activity
 
@@ -60,8 +56,6 @@ More on the login levels, it’s all authorized users and no unusual action was 
 
 ## Overall
 
-Our security posture is somewhat solidified,
-identifiable malicious traffic has been ramping down ever since Intrusion Report 1,
-and our systems remain unchanged. That being said, we’re suspecting there were things we missed—such as possible attempts of SQL, LDAP and various other types of injection due to the lack of detail in our logging systems.
+Our security posture is somewhat solidified, identifiable malicious traffic has been ramping down ever since Intrusion Report 1, and our systems remain unchanged. That being said, we’re suspecting there were things we missed—such as possible attempts of SQL, LDAP and various other types of injection due to the lack of detail in our logging systems.
 
 To ensure continued security and uptime, we’ll continue to perceptively monitor Windows Event Viewer and OPNSense firewall logs and regularly check on service functionality. However, this time around the majority of things to comment on has been on the *absence* of any attacks.

@@ -60,14 +60,12 @@ This can easily be filtered out using some basic filters, however.
 
 ![Image](./assets/cdc-login-1.webp)
 
-This user which previously used to exist on the AD, was removed a week or two ago.
-Our hypothesis is that this was most likely Red Team because of how they used a piece of information that is:
+This user which previously used to exist on the AD, was removed a week or two ago. Our hypothesis is that this was most likely Red Team because of how they used a piece of information that is:
 
 - Exclusive to a subset of people
 - Was accurate prior we (Blue Team) were enlisted to secure the network.
 
-The user in question (`cdc`) was neither a standard Windows user, made by/for us nor a scenario user,
-and possessed administrative control of the domain.
+The user in question (`cdc`) was neither a standard Windows user, made by/for us nor a scenario user, and possessed administrative control of the domain.
 
 ## Normal Traffic & Activity
 
@@ -78,8 +76,7 @@ and possessed administrative control of the domain.
 1. A majority of the process creation logs over on DB are just from the continual execution of an authorized, recurring Python task.
    ![Image](./assets/proc-create.webp)
 
-1. While initially concerning to see something like a system/high-privileged local account signing on frequently (aka the below image),
-   the below is just Windows running background tasks—you could see hundreds of these in a day and should warrant 0 concern.
+1. While initially concerning to see something like a system/high-privileged local account signing on frequently (aka the below image), the below is just Windows running background tasks—you could see hundreds of these in a day and should warrant 0 concern.
    ![Image](./assets/bg-procs.webp)
 
 1. There’s also an abundance of these types of events being logged:
@@ -92,29 +89,22 @@ and possessed administrative control of the domain.
 
 1. We noticed a large amount of these events on `FILES`:
    ![Image](./assets/svchost-normal.webp)
-   It became clear after looking into it that it was just more average system noise being generated—
-   just the system elevating itself as needed for “common chores”, so to speak.
+   It became clear after looking into it that it was just more average system noise being generated—just the system elevating itself as needed for “common chores”, so to speak.
 
 ## Lack of Onboard Activity
 
-The image below shows Windows Event Viewer logs for one of the servers—this server in particular lacks any activity,
-nevermind attacker activity. Large pools of inactivity span from a few minutes to a dozen or two.
+The image below shows Windows Event Viewer logs for one of the servers—this server in particular lacks any activity, nevermind attacker activity. Large pools of inactivity span from a few minutes to a dozen or two.
 
 ![Image](./assets/time-gaps-1.webp)
 
 ## Verification
 
-1. We checked, the storefront remains *not* defaced and the database’s data is
-   within expected bounds (i.e. no negatives, values are valid integers, etc.)
+1. We checked, the storefront remains *not* defaced and the database’s data is within expected bounds (i.e. no negatives, values are valid integers, etc.)
 
-1. The AD was confirmed to have only the users deemed necessary, with the exception of the newly-made customer accounts.
-   No new privileged users have been created.
+1. The AD was confirmed to have only the users deemed necessary, with the exception of the newly-made customer accounts. No new privileged users have been created.
 
-1. We confirmed firewall rules remained as they were before public deployment—
-   the Network Firewall also remains up and filtering out traffic not explicitly allowed.
+1. We confirmed firewall rules remained as they were before public deployment—the Network Firewall also remains up and filtering out traffic not explicitly allowed.
 
 ## Overall
 
-Red Team is more or less, has a few fans pointed at our servers—
-they make other actions a bit harder to spot but no especially concerning actions were spotted.
-Action *was* taken to verify the safety and uptime of our servers.
+Red Team is more or less, has a few fans pointed at our servers—they make other actions a bit harder to spot but no especially concerning actions were spotted. Action *was* taken to verify the safety and uptime of our servers.
