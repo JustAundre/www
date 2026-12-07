@@ -80,7 +80,7 @@ switchTabs.addEventListener('click', () => {
 		blog.querySelector('h1 ~ h2').before(tocHeader);
 		let tocMD = '';
 		for (element of blog.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
-			tocMD += `${'  '.repeat(element.tagName.charAt(1))} - [${element.textContent}](#${element.id})\n`;
+			tocMD += `${'  '.repeat(element.tagName.charAt(1))}` + ' - ' + `[${element.textContent}](#${element.id})\n`
 		}
 		tocHTML = Document.parseHTML(marked.parse(tocMD), {sanitizer});
 		tocHeader.after(...tocHTML.body.childNodes);
