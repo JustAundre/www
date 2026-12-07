@@ -1,220 +1,155 @@
 # User Manual
 
-## Notes
+> [!NOTE]
+>
+> This document refers to the [Super] key. On most keyboards it is labeled with the Windows logo, and many people call it the [Windows] key.
+>
+> Your password may not appear on screen as you type it. Nothing is shown, not even dots. This is normal, so type it carefully & press [ENTER].
+>
+> The tables below list each server's host-name & IP address. Whenever this document says "the server IP", use the address from the `IP` column.
+>
+> Every account belongs to the **TEAM5** domain. When you log in to a server (not the web store), enter your username as `TEAM5\username`, for example `TEAM5\jsmith`.
 
-1. This document references the [Super] key (technical name), however, a majority will acknowledge it as the [Windows] key.
+## Who Can Use What
 
-2. When typing sensitive information (*your password*), it may be redacted/completely hidden & you may *not* have the option to disable this. Regardless, rather than disable it, please adapt to it.
+Find your role in the left column. If you are unsure of your role, ask your IT Administrator.
 
-3. This document includes the host-name along-side the IP address of servers, you are to use the information from the `IP` column when the document refers to the "server IP you have chosen".
+| Role | Web Store | Employee Remote Desktop (RDP server) | Company Share (`S:\`) | Database (SSMS) |
+| -- | -- | -- | -- | -- |
+| Customer | Shop, place orders, view your own orders | No | No | No |
+| Warehouse Worker | View the order queue, move orders forward, see exact stock counts | Yes | No | No |
+| Warehouse Manager | Everything a Warehouse Worker can do, plus add products, change stock & cancel new orders | Yes | Full access, including `BossesLogs` | Read & write records |
+| CEO | View every customer's orders | Yes | Read & write | No |
+| IT Administrator | Everything | Yes, plus every other server | Full access | Full administrator |
 
 ## Remote Login
 
 ### Server Info
 
-| Host-name | IP | Purpose | Access Point(s) |
-| -- | -- | -- | -- |
-| WWW | `104.190.101.20` | Web server (front-end) | SSH, Browser |
-| wms | `104.190.101.20` | Web server (back-end) | SSH |
-| db | `104.190.101.40` | Database for managing user data & orders | SSH |
+| Hostname | FQDN                     | Internal IP    | External IP  | Services         | Intended Users |
+| -------- | ------------------------ | -------------- | ------------ | ---------------- | -- |
+| `OPN`    | `opn.team5.isucdc.com`   | `192.168.1.1`  | `65.5.53.1`  | Network Firewall | Blue Team |
+| `AD`     | `ad.team5.isucdc.com`    | `192.168.1.10` | `65.5.53.10` | RDP, LDAP        | IT Administrators only |
+| `FILES`  | `files.team5.isucdc.com` | `192.168.1.20` | `65.5.53.20` | RDP, SMB         | Reached automatically through the RDP server. IT Administrators may log in directly |
+| `DB`     | `db.team5.isucdc.com`    | `192.168.1.30` | `65.5.53.30` | RDP, MS SQL      | Warehouse Managers (through SSMS), IT Administrators |
+| `WWW`    | `www.team5.isucdc.com`   | `192.168.1.40` | `65.5.53.40` | RDP, HTTP        | Everyone, in a web browser |
+| `RDP`    | `rdp.team5.isucdc.com`   | `192.168.1.50` | `65.5.53.50` | RDP              | CEO, Warehouse Workers, Warehouse Managers, IT Administrators |
+| `DC`     | `dc.team5.isucdc.com`    | `192.168.1.70` | `65.5.53.70` | LDAP             | Blue Team |
 
-### Opening A Terminal
+Employees should almost always log in to the **RDP server** (`64.5.53.50`). The other servers are for IT Administrators.
 
-You'll likely find a terminal app just by opening your app menu (usually via the [Super] key) & typing in...
+### Remote Desktop from Windows
 
-- Terminal (for Linux)
+1. Press the [Super] key, type `Remote Desktop Connection`, & click the first result.
 
-- PowerShell (for modern Windows)
+2. In the **Computer** box, type the server IP (for most employees, `64.5.53.50`) & click **Connect**.
 
-Press [ENTER] once the terminal app has been highlighted/selected, or simply click on it.
+  ![Remote Desktop Connection window with the Computer box filled in](./assets/Opening%20RDP.png)
 
-### SSH (Linux Servers)
+3. A window titled **Enter your credentials** appears.
+  - If it already shows a name, click **More choices**, then **Use a different account**.
+  - Type your username as `TEAM5\username`.
+  - Type your password & click **OK**.
 
-1. Open a terminal.
+4. A warning may say *"The identity of the remote computer cannot be verified."* Click **Yes** to continue.
 
-2. Gather the necessary information for remote login
-	You'll need the following:
+5. The remote desktop opens. To leave, click the **X** on the blue bar at the top of the screen.
 
-	- Your username
+### Remote Desktop from Linux (Remmina)
 
-	- Your password
+1. If Remmina is not installed, install it by following the official instructions [here](https://remmina.org/how-to-install-remmina/#flatpak).
 
-	- The IP of the server you wish to remote into
+2. Press the [Super] key, type `Remmina`, & click it.
 
-		- You can find a table of the server IPs & their corresponding hostnames in the (Server Info) section above
+3. In the bar at the top of the window, make sure the drop-down on the left says **RDP**. Type the server IP (for most employees, `64.5.53.50`) & press [ENTER].
 
-3. In your terminal, run the below—where `USERNAME` is your username, & `IP` is the server IP you have chosen.
+![Filling out credentials in Remmina](./assets/image.png)
 
-```bash
-ssh USERNAME@IP
-```
+4. When asked, fill in:
+  - **Username:** your username, without `TEAM5\`
+  - **Password:** your password
+  - **Domain:** `TEAM5`
 
-4. Type your password when prompted as shown below
+  Then click **OK**.
 
-	* Your password ***will not*** appear as it is being typed; that is a feature, not a bug.
+5. If asked to accept the server's certificate, click **Yes** (or **Accept**).
 
-```txt
-USERNAME@IP's password:
-```
+## Employee Tools (on the RDP server)
 
-### Remote Desktop (Windows Servers)
+Log in to the RDP server (`64.5.53.50`) first, as described in **Remote Login**.
 
-0. Install Remina (Linux users only)
-	- If you do not already have an RDP client on your Linux desktop, follow the instructions provided by the official Remmina developers [here](https://remmina.org/how-to-install-remmina/#flatpak)
+### Opening the Web Store
 
-1. Open an RDP client
+1. Open **Firefox** from the taskbar or the Start menu.
+2. Go to `http://www.team5.isucdc.com` (or `http://64.5.53.40`).
+3. Sign in with your username & password (see **Signing In**).
 
-	- For Windows, open your app menu (usually via the [Super] key), search for "Remote Desktop Connection", & click on the first result.
+### The Company Share (`S:\`)
 
-	- For Linux, open your app menu (usually via the [Super] key), & search for Remmina (or your own choice of an RDP client) & click on it.
+CEOs, Warehouse Managers & IT Administrators get the `S:\` drive automatically when they log in.
 
-2. Gather the necessary information for remote login
-	You'll need the following:
+1. Open **File Explorer** (the folder icon on the taskbar, or press [Super] + [E]).
+2. Click **This PC** on the left.
+3. Double-click the drive named **S:**.
 
-	- Your username
+If you do not see the **S:** drive, log out & log back in. If it is still missing, contact your IT Administrator.
 
-	- Your password
+![Windows with File Explorer open, showing the S drive](./assets/drive.png)
 
-	- The IP of the server you wish to remote into
+### Boss's Log (Warehouse Managers)
 
-	You can find a table of the server IPs & their corresponding hostnames in the (Server Info) section above
+Boss's Log is a web page that the system updates automatically. It lists products with reviews under 3 stars & products that are out of stock.
 
-3. Enter your target IP in the horizontal text input bar which states something akin to "Computer" or "Remote IP".
+1. Open the **S:** drive (see above).
+2. Open the **BossesLogs** folder. [VERIFY: confirm the exact folder name & file name of the log]
+3. Double-click the log file to open it in your web browser.
 
-4. Enter your username where prompted & continue.
+![Windows with File Explorer open, showing the Bosses Log file](./assets/image-3.png)
 
-5. Finally, once a connection is established, please enter your password & hit enter.
+### The Database in SSMS (Warehouse Managers & IT Administrators)
 
-## Frontend Guidance
+1. On the RDP server, press the [Super] key, type `SQL Server Management Studio`, & click it.
+2. In the **Connect to Server** window, enter:
+  - **Server type:** Database Engine
+  - **Server name:** `db.team5.isucdc.com`
+  - **Authentication:** Windows Authentication
+3. Click **Connect**.
+4. On the left, expand **Databases**, then **WebStore**, then **Tables**.
+5. To view or edit records, right-click a table (for example `dbo.Products`) & choose **Select Top 1000 Rows** or **Edit Top 200 Rows**.
 
-### Login/Sign-up
+![SSMS Connect to Server window](./assets/Connecting%20to%20SQL.png)
 
-1. Go to http://104.190.101.20/
+## Web Store Guide
 
-2. Press the "Login" button in the top right of the landing page.
+> [!IMPORTANT]
+>
+> You may be shown an "insecure" warning; please click around for a tab labeled "Advanced" and click "Proceed" to go to our webstore.
 
-3. Sign-in/Sign-up
+The web store is at `http://www.team5.isucdc.com` (or `http://64.5.53.40`). It works in any web browser. Customers can use it from their own computer.
 
-	* Enter your credentials & hit [ENTER] if you are a returning user.
-
-	* Press `Create an account` if you are a new user & enter the information you are asked for.
-
-### Changing User Information
-
-1. To change account information, click on your user-name in the top right.
-
-2. Select/click on the text box with the label you wish you change (i.e. user-name, payment info, etc.)
-
-3. Enter the new value for that piece of information.
-
-4. Click [Submit] at the bottom of the card.
-
-## Warehouse Management
-
-### Point of Access
-
-1. Follow the instructions for `SSH`-ing, but strictly for the `db` server;
-- You can find the IP for the database server at sub-section "*Server Info*".
-
-2. Once you're connected, you'll automatically drop into a MySQL prompt.
-- Please see below for what it may look like:
-
-```txt
-Welcome to the MySQL monitor.  Commands end with ; or \g.
-Your MySQL connection id is 11282
-Server version: 5.7.44-0ubuntu0.16.04.1+esm1 (Ubuntu)
-
-Copyright (c) 2000, 2023, Oracle &/or its affiliates.
-
-Oracle is a registered trademark of Oracle Corporation &/or its
-affiliates. Other names may be trademarks of their respective
-owners.
-
-Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
-
-mysql>
-```
-
-### How to SQL/Change Stock Information
-
-1. Select the database `iseage_db` as shown below, using the `use iseage_db;` command
-- **The semicon (`;`) at the end of the command not optional.**
-
-```txt
-mysql> use iseage_db;
-Reading table information for completion of table & column names
-You can turn off this feature to get a quicker startup with -A
-
-Database changed
-mysql>
-```
-
-2. To see the current itemset, descriptions of each item, their prices & stored quantities,
-	Run the command `select * from items;`.
-
-3. To update values, is a bit complex—however,
-
-	* You will type out `UPDATE items` & press enter. (NO SEMICOLON)
-
-	* Then, type out `SET column = 'new value'` where column is the
-		`column` of the value you want to change & `new value` is the new value for your target
-		(no semicolon ONLY if you *wish to set the entire column to that value*).
-
-	* Finally, if you **do not wish to set the entire column to 1 value,** you must type `WHERE id = number;`
-		where `number` is the target ID number of the item you wish to modify (semicolon included).
-
-4. To put it simply:
-
-	* The 2nd line indicates the column & new value
-
-	* The 3rd indicates the row.
-
-	* The column & row are combined to make a selection on *1 target* instead of every item in a column.
-
-5. Below will be a demonstration:
-
-Here is a table, as a result of my usage of `select * from items;`.
-```js
-+----+--------------------+---------------------------------+-------+----------+
-| id | description        | name                            | price | quantity |
-+----+--------------------+---------------------------------+-------+----------+
-|  1 | 6-pack             | Fahrenheit Radberry Rush        |  2.59 |      150 |
-|  2 | Individual bottles | Fahrenheit Watermelon           |  8.50 |      125 |
-|  3 | Drink mix          | 0-Degrees Fahrenheit (Lemonade) |  4.50 |      110 |
-|  4 | 1-gallon           | Fahrenheit Iced Tea             |  2.37 |       80 |
-+----+--------------------+---------------------------------+-------+----------+
-```
-
-To compose my command to change the price of the `Fahrenheit Watermelon`...
-
-* My `column` will be `price`.
-
-* My `ID/Number` will be `2`.
-
-* My `new value` will be... `3.50`.
-
-My final command will be:
-
-```sql
-UPDATE items
-SET price = '3.50'
-WHERE id = '2';
-```
-
-6. Let's practice safety.
-
-If my final command is the below:
-
-```sql
-UPDATE items
-SET price = '3.50'
-WHERE id = '2';
-```
-
-Then I should run the below to ensure the correct item is being selected:
-
-```sql
-SELECT * FROM items WHERE id = '2';
-```
-
-You just append the `WHERE` statement to the end of the handy `SELECT` statement we learned earlier.
+The menu bar across the top of every page shows **Home**, **Products**, **Sign Up** & **Sign In**. After you sign in, **Sign Up** & **Sign In** are replaced by **Cart**, **Orders** & **Sign Out**.
+
+![Image of not being signed into our Webstore](./assets/image-1.png)
+![Image of header after signing in](./assets/image-2.png)
+
+### Creating an Account (new customers)
+
+1. Click **Sign Up** in the menu bar at the top.
+2. Fill in every box:
+  - **FirstName** & **LastName**
+  - **Username:** up to 20 characters, using letters, numbers, `.`, `_` or `-`
+  - **Password:** at least 8 characters
+  - **Email**, **Address**, **City**, **State** & **PostalCode**
+3. Click the **Sign Up** button at the bottom.
+4. If you see *"Could not create the account"*, try a different username or a longer password. If it still fails, contact support.
+
+### Creating an Account (New Customers)
+
+1. Click **Sign Up** in the menu bar at the top.
+2. Fill in every box:
+  - **FirstName** & **LastName**
+  - **Username:** up to 20 characters, using letters, numbers, `.`, `_` or `-`
+  - **Password:** at least 8 characters
+  - **Email**, **Address**, **City**, **State** & **PostalCode**
+3. Click the **Sign Up** button at the bottom.
+4. If you see *"Could not create the account"*, try a different username or a longer password. If it still fails, contact support.
