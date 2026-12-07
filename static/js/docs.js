@@ -31,15 +31,16 @@ async function statusChk(url) {
 // Define elements
 const blog = document.querySelector('#blog-tab'),
 	index = document.querySelector('#index-tab'),
-	indexToggleButton = document.querySelector('[aria-label="Toggle Index"]');
+	switchTabs = document.querySelector('[aria-label="Switch Tabs"]');
 //
 // Get query
 var query = new URLSearchParams(window.location.search).get('q') || new URLSearchParams(window.location.search).get('query') || 'status/400.md',
-	url = `${window.location.origin}/docs/${query}`,
+	contentURL = `${window.location.origin}/docs/${query}`,
 	queryParts = query.split("/"),
-	indexUrl = queryParts[0] === "projects" ? `${window.location.origin}/docs/indexes/${queryParts[1]}.md` : null;
-
-indexToggleButton.addEventListener('click', () => {
+	indexURL = queryParts[0] === "projects" ? `${window.location.origin}/docs/indexes/${queryParts[1]}.md` : null;
+//
+// Add functionality for the index toggle button
+switchTabs.addEventListener('click', () => {
 	if (blog.hasAttribute('hidden')) {
 		index.setAttribute('hidden', '');
 		blog.removeAttribute('hidden');
@@ -50,48 +51,65 @@ indexToggleButton.addEventListener('click', () => {
 });
 //
 // Rendering
-(async function() {
+(async function () {
+	// Fetch & render document
 	try {
-		let response,
-			content;
-		url = await statusChk(url);
-		response = await fetch(url);
-		content = await response.text();
-		blog.setHTML(marked.parse(content), {sanitizer});
-		hljs.highlightAll();
-		if (indexUrl && indexUrl == await statusChk(indexUrl)) {
-			response = await fetch(indexUrl);
-			content = await response.text();
-		} else {
-			content='# Table of Contents\n\n'
-			for (element of blog.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
-				content+=`${'  '.repeat(element.tagName.charAt(1))} - [${element.textContent}](#${element.id})\n`
-			}
-		}
-		index.setHTML(marked.parse(content), {sanitizer});
-		index.querySelectorAll('[href^="#"]').forEach(link => {
-			link.addEventListener('click', (e) => {
-				e.preventDefault();
-				const targetId = link.getAttribute('href').substring(1);
-				const targetElement = document.getElementById(targetId);
-					if (!targetElement) return;
-					indexToggleButton.click();
-				requestAnimationFrame(() => {
-					targetElement.scrollIntoView();
-					history.pushState(null, '', `#${targetId}`)
-				});
-			});
-		});
-		if (window.location.hash) {
-			const targetHeading = document.getElementById(window.location.hash.substring(1));
-			if (targetHeading) {
-				targetHeading.scrollIntoView();
-			}
+		contentURL = await statusChk(contentURL);
+		contentResponse = await fetch(contentURL);
+		contentMD = await contentResponse.text();
+		blog.setHTML(marked.parse(contentMD), {sanitizer});
+	} catch (error) {
+		console.error(error);
+	}
+	//
+	// Fetch & render index
+	try {
+		if (indexURL && indexURL == await statusChk(indexURL)) {
+			indexResponse = await fetch(indexURL);
+			indexContent = await indexResponse.text();
+			index.setHTML(marked.parse(indexContent), {sanitizer});
 		}
 	} catch (error) {
 		console.error(error);
 	}
-	for (const alert of document.querySelectorAll('.markdown-alert')) {
-		alert.classList.add('divergent-accent');
+	//
+	// Create table of contents
+	try {
+		tocHeader = document.createElement('h2');
+		tocHeader.textContent = 'Table of Contents';
+		blog.querySelector('h1 ~ h2').before(tocHeader);
+		let tocMD = '';
+		for (element of blog.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+			tocMD += `${'  '.repeat(element.tagName.charAt(1))} - [${element.textContent}](#${element.id})\n`;
+		}
+		tocHTML = Document.parseHTML(marked.parse(tocMD), {sanitizer});
+		tocHeader.after(...tocHTML.body.childNodes);
+	} catch (error) {
+		console.error(error);
+	}
+	//
+	// Re-add functionality of hash links
+	index.querySelectorAll('[href^="#"]').forEach(link => {
+		link.addEventListener('click', (e) => {
+			e.preventDefault();
+			const targetId = link.getAttribute('href').substring(1),
+				targetElement = document.getElementById(targetId);
+				if (!targetElement) return;
+				switchTabs.click();
+			requestAnimationFrame(() => {
+				targetElement.scrollIntoView();
+				history.pushState(null, '', `#${targetId}`);
+			});
+		});
+	});
+	if (window.location.hash) {
+		const targetHeading = document.getElementById(window.location.hash.substring(1));
+		if (targetHeading) {
+			targetHeading.scrollIntoView();
+		}
 	}
 })();
+for (const alert of document.querySelectorAll('.markdown-alert')) {
+	alert.classList.add('divergent-accent');
+}
+hljs.highlightAll();

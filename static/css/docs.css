@@ -166,12 +166,6 @@ hr {
 /* Tables */
 table {
 	margin: 0 auto calc(4rem / 3) auto;
-	@media not print and (min-width: 86ch) {
-		&:has(> thead > tr > th + th + th + th) {
-			width: 86ch;
-			translate: -14ch;
-		}
-	}
 }
 
 table th,
