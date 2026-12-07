@@ -2,6 +2,12 @@
 
 2026, 5th of December – CDT 7:32 AM
 
+> [!WARNING]
+> According to white team, new grading criteria mandates white team documentation
+> must also elaborate on the purpose of a service *and* how to operate it.
+>
+> This document did not reflect that and needs to be updated.
+
 ![Team Logo](./assets/Team%20Logo.png)
 
 ## Table of Contents
@@ -40,14 +46,14 @@ All scenario servers reside on the LAN segment `192.168.1.0/24` behind OPNSense 
 >
 > NAT rules are implied: if the firewall allows connections to `64.5.53.30`:`1433`, there will be a NAT rule to redirect that traffic to its LAN counterpart, `192.168.1.30`:`1433`.
 
-| Destination IP:Port | Direction | Source IP:Port     | Action | Rationale                                                    |
-| ------------------- | --------- | ------------------ | ------ | ------------------------------------------------------------ |
-| All:All             | In        | Any:Any            | ❌      | Starting from 0 means only what you intend gets through.     |
-| RDP:3389            | In        | 192.168.1.0/24:Any | ❌      | Users should not be able to RDP backwards into the RDP server. |
-| All:3389            | In        | Any:Any            | ✅      | Required for availability per the scenario.                  |
-| AD:389              | In        | Any:Any            | ✅      | Ditto.                                                       |
-| WWW:80              | In        | Any:Any            | ✅      | Ditto.                                                       |
-| DB:1433             | In        | Any:Any            | ✅      | Ditto.                                                       |
+| Destination IP:Port | Direction | Source IP:Port     | Action | Rationale |
+| ------------------- | --------- | ------------------ | ------ | -- |
+| All:All | In | Any:Any | ❌ | Starting from 0 means only what you intend gets through. |
+| RDP:3389 | In | 192.168.1.0/24:Any | ❌ | Users should not be able to RDP backwards into the RDP server. |
+| All:3389 | In | Any:Any | ✅ | Required for availability per the scenario.|
+| AD:389 | In | Any:Any | ✅ | Ditto. |
+| WWW:80 | In | Any:Any | ✅ | Ditto. |
+| DB:1433 | In | Any:Any | ✅ | Ditto. |
 
 ### Servers
 
