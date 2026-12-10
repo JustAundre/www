@@ -1,4 +1,7 @@
-// Marked.js configs
+//
+// Configuration
+//
+// Marked.js
 marked.setOptions({
 	gfm: true,
 	breaks: true
@@ -6,7 +9,7 @@ marked.setOptions({
 marked.use(window.markedGfmHeadingId.gfmHeadingId());
 marked.use(window.markedAlert.default ? window.markedAlert.default() : window.markedAlert());
 //
-// Sanitization configurations
+// Sanitization
 const sanitizer = new Sanitizer();
 sanitizer.allowAttribute('class');
 sanitizer.allowAttribute('data-language');
@@ -32,6 +35,11 @@ async function statusChk(url) {
 const blog = document.querySelector('#blog-tab'),
 	index = document.querySelector('#index-tab'),
 	switchTabs = document.querySelector('[aria-label="Switch Tabs"]');
+
+
+
+
+
 //
 // Get query
 var query = new URLSearchParams(window.location.search).get('q') || new URLSearchParams(window.location.search).get('query') || 'status/400.md',
@@ -49,6 +57,11 @@ switchTabs.addEventListener('click', () => {
 		index.removeAttribute('hidden');
 	}
 });
+
+
+
+
+
 //
 // Rendering
 (async function () {
