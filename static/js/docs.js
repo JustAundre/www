@@ -113,8 +113,7 @@ const query = new URLSearchParams(window.location.search).get('q') || 'status/40
 			blog.querySelector('h1 ~ h2').before(tocHeader);
 		} else if (blog.querySelector(':last-child')) {
 			blog.querySelector(':last-child').after(tocHeader);
-		}
-		else {
+		} else {
 			throw new Error('Cannot create a table of contents with no elements!');
 		}
 		let tocMD = '';
