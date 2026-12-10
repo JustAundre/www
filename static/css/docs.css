@@ -17,7 +17,7 @@
 }
 
 .rerender {
-	all: unset;
+	all: unset !important;
 }
 
 html {
