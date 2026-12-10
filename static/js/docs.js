@@ -114,5 +114,7 @@ const query = new URLSearchParams(window.location.search).get('q') || 'status/40
 	}
 	hljs.highlightAll(blog);
 	hjls.highlightAll(index);
-	for (const alert of document.querySelectorAll('.markdown-alert')) alert.classList.add('divergent-accent');
+	for (const alert of document.querySelectorAll('.markdown-alert')) {
+		alert.classList.add('divergent-accent');
+	}
 })();
