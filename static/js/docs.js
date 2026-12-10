@@ -33,11 +33,11 @@ const blog = document.querySelector('#blog-tab'),
 async function statusChk(url) {
 	const check = await fetch(url, { method: 'HEAD' });
 	if (!check.ok) {
-		url = `${window.location.origin}/docs/`
+		url = `${window.location.origin}/docs/`;
 		if (check.status == 400) {
-			url += `status/400.md`
+			url += `status/400.md`;
 		} else if (check.status == 404) {
-			url += `docs/status/404.md`
+			url += `docs/status/404.md`;
 		}
 	}
 	return {
