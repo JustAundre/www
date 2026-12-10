@@ -45,11 +45,17 @@ async function statusChk(url) {
 //
 // Force the browser to rerender an element
 function rerender(element) {
-	if (element.hasAttribute('hidden')) element.removeAttribute('hidden');
-	else element.setAttribute('hidden', '');
+	if (element.hasAttribute('hidden')) {
+		element.removeAttribute('hidden');
+	} else {
+		element.setAttribute('hidden', '');
+	}
 	void element.offsetHeight;
-	if (element.hasAttribute('hidden')) element.removeAttribute('hidden');
-	else element.setAttribute('hidden', '');
+	if (element.hasAttribute('hidden')) {
+		element.removeAttribute('hidden');
+	} else {
+		element.setAttribute('hidden', '');
+	}
 }
 //
 // Add functionality for the index toggle button
@@ -100,9 +106,14 @@ const query = new URLSearchParams(window.location.search).get('q') || 'status/40
 	try {
 		tocHeader = document.createElement('h2');
 		tocHeader.textContent = 'Table of Contents';
-		if (blog.querySelector('h1 ~ h2')) blog.querySelector('h1 ~ h2').before(tocHeader);
-		else if (blog.querySelector(':last-child')) blog.querySelector(':last-child').after(tocHeader);
-		else throw new Error('Cannot create a table of contents with no elements!');
+		if (blog.querySelector('h1 ~ h2')) {
+			blog.querySelector('h1 ~ h2').before(tocHeader);
+		} else if (blog.querySelector(':last-child')) {
+			blog.querySelector(':last-child').after(tocHeader);
+		}
+		else {
+			throw new Error('Cannot create a table of contents with no elements!');
+		}
 		let tocMD = '';
 		for (element of blog.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
 			tocMD += `${'  '.repeat(element.tagName.charAt(1))}` + ' - ' + `[${element.textContent}](#${element.id})\n`;
