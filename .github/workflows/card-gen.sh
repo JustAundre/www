@@ -19,7 +19,7 @@ while IFS=$'\n' read -r -d '~' 'metadata[title]' 'metadata[degree]' 'metadata[ow
 	metadata['license_name']="$(jq -r '.license.name' <<<"${response}")"
 	#
 	# Construct Wiki URL
-	metadata['wiki_url']="/docs?q=projects/${metadata['repo']}/Home.md"
+	metadata['wiki_url']="/docs/?q=projects/${metadata['repo']}/Home.md"
 	#
 	# Fill out template
 	tmp="${template/'DEGREE'/"${metadata['degree']}"}"
@@ -46,7 +46,7 @@ while IFS='' read -r -d '' document; do
 	metadata['release_date']="${lines[4]}"
 	metadata['revision_date']="${lines[5]}"
 	metadata['title']="${lines[8]:2}"
-	metadata['url']="/docs?q=${document/"${GITHUB_WORKSPACE}/docs/"/''}"
+	metadata['url']="/docs/?q=${document/"${GITHUB_WORKSPACE}/docs/"/''}"
 	echo "i: confirmed reception of guide ${metadata['title']@Q}."
 	#
 	# Fill out template
