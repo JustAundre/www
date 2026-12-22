@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 GITHUB_WORKSPACE="$(git rev-parse --show-toplevel)"
 cd "${GITHUB_WORKSPACE}/static/html/cards" || exit 1
-rm -- *.html
 template="$(<templates/projects.html)"
 declare -A metadata
 while IFS=$'\n' read -r -d '~' 'metadata[title]' 'metadata[degree]' 'metadata[owner]' 'metadata[repo]'; do
