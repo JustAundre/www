@@ -1,41 +1,51 @@
-name: Minify and Deploy
+name: Build and Deploy
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
+  schedule:
+    - cron: "0 * * * *"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
 jobs:
-  minify-and-push:
+  deploy:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/checkout@v4
         with:
-          python-version: '3.11'
+          ref: main
+          submodules: recursive
 
-      - name: Install css-html-js-minify
+      - name: Update wikis
+        run: git submodule update --remote --recursive
+
+      - name: Generate indexes and cards
+        run: |
+          ./.github/workflows/index-gen.sh docs/projects docs/indexes '  '
+          ./.github/workflows/card-gen.sh
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Minify
         run: |
           pip install css-html-js-minify
-
-      - name: Minify Assets In-Place
-        run: |
           css-html-js-minify --overwrite --multiple ./
 
-      - name: Remove unnecessary assets
+      - name: Publish to min
         run: |
-          rm -rf .github static/html/cards/metadata
-
-      - name: Commit and Push to 'min' Branch
-        uses: stefanzweifel/git-auto-commit-action@v5
-        with:
-          branch: min
-          create_branch: true
-          commit_message: "refactor(): auto-minified assets via css-html-js-minify, removed unnecessary assets"
-          push_options: '--force'
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan min
+          git add -A
+          git fetch --depth=1 origin min && git diff --cached --quiet FETCH_HEAD && exit 0
+          git commit -m "chore: build from ${GITHUB_SHA::7}"
+          git push --force origin min
