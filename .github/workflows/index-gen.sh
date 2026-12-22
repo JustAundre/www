@@ -7,7 +7,7 @@ mkindex() {
 	local dir="${1:-.}" indent="${2:-0}" space='' path='' basename='' i=0
 	#
 	# Process markdown files in the current directory
-	while IFS='' read -rd '' path; do
+	while IFS='' read -r -d '' path; do
 		basename="${path##*/}"
 		basename="${basename%.md}"
 		space=''
