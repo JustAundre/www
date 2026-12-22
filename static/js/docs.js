@@ -112,7 +112,7 @@ const query = new URLSearchParams(window.location.search).get('q') || 'status/40
 		if (blog.querySelector('h1 ~ h2')) {
 			blog.querySelector('h1 ~ h2').before(tocHeader);
 		} else if (blog.querySelector(':last-child')) {
-			blog.querySelector(':last-child').after(tocHeader);
+			blog.querySelector('& > :last-child').after(tocHeader);
 		} else {
 			throw new Error('Cannot create a table of contents with no elements!');
 		}
@@ -126,7 +126,7 @@ const query = new URLSearchParams(window.location.search).get('q') || 'status/40
 		console.error(error);
 	}
 	hljs.highlightAll(blog);
-	hjls.highlightAll(index);
+	hljs.highlightAll(index);
 	for (const alert of document.querySelectorAll('.markdown-alert')) {
 		alert.classList.add('divergent-accent');
 	}
