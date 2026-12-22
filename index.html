@@ -3,11 +3,12 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>The ASS Suite</title>
+	<title>Aundre's Shell Script Suite</title>
 	<link rel="stylesheet" href="/static/css/styles.css">
-	<link rel="stylesheet" href="/static/css/ass.css">
+	<link rel="stylesheet" href="/static/css/root.css">
 	<script src="/static/js/scripts.js" defer=""></script>
-	<script src="/static/js/ass.js" defer=""></script>
+	<script src="/static/js/root.js" defer=""></script>
+	<script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/marked-gfm-heading-id/lib/index.umd.js"></script>
 	<script src="https://cdn.jsdelivr.net/npm/marked-alert/dist/index.umd.min.js"></script>
@@ -16,34 +17,22 @@
 
 <body>
 	<header>
-		<nav class="button-row">
-			<button aria-label="Open Settings"><i class="icon-settings"></i></button>
-			<a href="#start" aria-label="Scroll to sidebar"><i class="icon-move-left"></i></a>
-			<a href="#end" aria-label="Scroll to project cards"><i class="icon-move-right"></i></a>
-		</nav>
+		<h1>A<span class="subtext">undre's</span> S<span class="subtext">hellscript</span> S<span class="subtext">uite</span></h1>
+		<button id="shift-previous" aria-label="Scroll to previous tab entry"><span data-lucide="arrow-big-left"></span></button>
+		<button id="shift-next" aria-label="Scroll to next tab entry"><span data-lucide="arrow-big-right"></span></button>
+		<span class="divider"></span>
+		<button aria-label="Open Settings"><span data-lucide="settings"></span></button>
 	</header>
-	<main>
-		<div id="start"></div>
-		<aside id="sidebar">
-			<h1>Aundre's Shell Script Suite</h1>
-			<span class="subtext">
-				Aundre is a pseudonym.<br>
-				I'll leave you to decide if the acronym was intentional.
-			</span>
-			<div role="group" aria-label="Sections">
-				<button class="sidebar-tab" data-directory="about-me">About Me</button>
-				<button class="sidebar-tab" data-directory="extra-curriculars">Extra-curriculars</button>
-				<button class="sidebar-tab" data-directory="certifications">Certifications</button>
-				<button class="sidebar-tab" data-directory="projects">Projects</button>
-				<button class="sidebar-tab" data-directory="blogs">Blogs</button>
-				<button class="sidebar-tab" data-directory="guides">Guides</button>
-			</div>
-		</aside>
-		<ul id="cards-grid">
-		</ul>
-		<div id="end"></div>
-		<div id="background"></div>
-	</main>
+	<ul id="tabs">
+		<button class="sidebar-tab" data-directory="about-me">About Me</button>
+		<button class="sidebar-tab" data-directory="extra-curriculars">Extra-curriculars</button>
+		<button class="sidebar-tab" data-directory="certifications">Certifications</button>
+		<button class="sidebar-tab" data-directory="projects">Projects</button>
+		<button class="sidebar-tab" data-directory="blogs">Blogs</button>
+		<button class="sidebar-tab" data-directory="guides">Guides</button>
+	</ul>
+	<ul id="card-grid"></ul>
+	<div id="background"></div>
 	<footer id="root-footer">
 	</footer>
 </body>

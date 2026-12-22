@@ -1,27 +1,7 @@
-@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/vollkorn/index.css');
-
 @property --accent-hue {
 	syntax: '<number>';
 	initial-value: 90;
 	inherits: true;
-}
-
-:root {
-	/* Layout & Typography Sizes */
-	--base-size-4: .25rem;
-	--base-size-8: .5rem;
-	--base-size-16: 1rem;
-	--base-size-24: 1.5rem;
-	--base-text-weight-medium: 500;
-	--font-stack-docs: "Vollkorn Variable", Palatino, Times;
-}
-
-.rerender {
-	all: unset !important;
-}
-
-html {
-	background: var(--bg-1);
 }
 
 body {
@@ -33,7 +13,7 @@ body {
 	max-width: 100%;
 	min-height: 100vh;
 	color: var(--text-1);
-	font-family: var(--font-stack-docs), var(--font-stack-base);
+	font-family: var(--font-stack-base);
 	@media print {
 		width: calc(100% - 1em);
 	}
@@ -63,6 +43,10 @@ main:not([hidden]), main:not([hidden]) ~ footer {
 	}
 }
 
+header {
+	margin-bottom: 1em;
+}
+
 footer {
 	margin-top: auto;
 	padding-top: 8em;
@@ -70,7 +54,6 @@ footer {
 
 h1 {
 	font-size: 3em;
-	padding-top: 1em;
 }
 
 h2 {
@@ -131,7 +114,7 @@ pre,
 table,
 ul {
 	margin-top: 0;
-	margin-bottom: var(--base-size-16);
+	margin-bottom: 1rem;
 }
 
 blockquote {
@@ -172,7 +155,7 @@ table th,
 table td {
 	vertical-align: top;
 	border-top: 1px solid var(--text-1);
-	padding: var(--base-size-8);
+	padding: .5rem;
 	line-height: calc(4rem / 3);
 }
 
@@ -219,7 +202,7 @@ table tbody+tbody {
 	display: inline-block;
 	vertical-align: text-bottom;
 	fill: currentColor;
-	margin-right: var(--base-size-8);
+	margin-right: .5rem;
 	overflow: visible;
 }
 
@@ -264,7 +247,7 @@ input[type="checkbox"] {
 
 pre {
 	border-radius: 1em;
-	padding: var(--base-size-16);
+	padding: 1rem;
 	width: 100%;
 	font-family: var(--font-stack-mono);
 
@@ -295,11 +278,11 @@ pre tt {
 }
 
 .markdown-alert {
-	margin-bottom: var(--base-size-16);
+	margin-bottom: 1rem;
 	background: linear-gradient(to right, color-mix(var(--accent) 5%, transparent), transparent);
 	border-radius: .5em;
 	border-left: .25em solid var(--accent);
-	padding: var(--base-size-8) var(--base-size-16);
+	padding: .5rem 1rem;
 	color: inherit;
 	>:first-child {
 		margin-top: 0;
