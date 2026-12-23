@@ -4,6 +4,12 @@
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/waterfall@5.3.1/index.css');
 @import url('/static/css/reset.css');
 
+@property --accent-hue {
+	syntax: '<number>';
+	initial-value: 120;
+	inherits: true;
+}
+
 /* html, = default to dark theme if invalid value is found */
 html,
 [data-theme='dark'],
@@ -95,7 +101,7 @@ a {
 }
 
 button,
-.btn {
+a:has(> svg) {
 	display: flex;
 	justify-content: center;
 	align-items: center;
@@ -106,6 +112,20 @@ button,
 	padding: .25em .5em;
 	text-decoration: none;
 	text-align: center;
+	&:hover,
+	&:focus {
+		cursor: pointer;
+	}
+}
+
+@keyframes title-collapse {
+	50% {
+		opacity: 0;
+	}
+	100% {
+		opacity: 0;
+		font-size: 0;
+	}
 }
 
 header {
@@ -124,8 +144,27 @@ header {
 		padding: .25em;
 	}
 	gap: .5em;
+	> h1 {
+		display: flex;
+		align-items: center;
+		flex-direction: row;
+		flex-wrap: nowrap;
+		font-family: "Waterfall", Times;
+		margin-right: auto;
+		.subtext {
+			font-size: 60%;
+			opacity: 1;
+			overflow-x: visible;
+			text-wrap: nowrap;
+			[data-motion="true"] & {
+				animation: title-collapse 2s ease;
+				animation-fill-mode: forwards;
+				animation-delay: 2s;
+			}
+		}
+	}
 	>button,
-	>a {
+	>a:has(> svg) {
 		aspect-ratio: 1/1;
 		padding: unset;
 		[data-motion="true"] & {
@@ -137,7 +176,7 @@ header {
 		&:focus {
 			font-size: 110%;
 			color: var(--accent);
-			cursor: active;
+			cursor: pointer;
 		}
 		&:active {
 			font-size: 90%;
