@@ -2,6 +2,7 @@
 
 ## To-Do
 
+- [ ] Create new About Me page independant of `/docs/`
 - [ ] Move card creation to client-side JavaScript
 	- [ ] Make server-side code to create JSON data for client to parse
 - [ ] Finish cards for all sections on homepage
