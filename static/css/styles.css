@@ -1,5 +1,4 @@
 @import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/cascadia-code/index.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource/opendyslexic/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/source-serif-4@5.3.2/index.css');
 @import url('https://cdn.jsdelivr.net/npm/@fontsource/waterfall@5.3.1/index.css');
 @import url('/static/css/reset.css');
@@ -47,17 +46,11 @@ html {
 :root {
 	--font-stack-base: "Source Serif 4 Variable", Times, Roboto, sans-serif;
 	--font-stack-mono: "Cascadia Code Variable", ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
-	--font-stack-dyslexic: 'OpenDyslexic', 'Comic Sans MS', 'Comic Sans', 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
 body {
 	color: var(--text-1);
 	font-family: var(--font-stack-base);
-}
-
-[data-dyslexic="true"] body,
-[data-dyslexic="true"] {
-	font-family: var(--font-stack-dyslexic), var(--font-stack-base) !important;
 }
 
 a {
