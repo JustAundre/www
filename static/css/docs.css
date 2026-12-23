@@ -150,6 +150,7 @@ hr {
 /* Tables */
 table {
 	margin: 0 auto calc(4rem / 3) auto;
+	max-width: 100%;
 }
 
 table th,
@@ -158,6 +159,10 @@ table td {
 	border-top: 1px solid var(--text-1);
 	padding: .5rem;
 	line-height: calc(4rem / 3);
+	max-width: 16ch;
+	@media (min-width: 72ch) {
+		max-width: 24ch;
+	}
 }
 
 table th {
