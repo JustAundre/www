@@ -1,0 +1,12 @@
+html {
+	max-height: 100vh;
+}
+
+body {
+	display: grid;
+	grid-template-rows: 3.5em 1fr;
+	@media (max-height: 28ch) {
+		grid-template-rows: 2em 2.5em 1fr;
+	}
+	height: 100dvh;
+}
