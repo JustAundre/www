@@ -20,14 +20,15 @@ footer {
 	padding: .5em;
 }
 
-main:not([hidden]), main:not([hidden]) ~ footer {
-	transition:
-		opacity 1s ease,
-		translate 1.5s ease,
-		display 1.5s ease allow-discrete;
-	display: initial;
-	opacity: 1;
-	translate: 0 0px;
+main {
+	> * {
+		max-width: 64rch;
+		margin: auto;
+	}
+	overflow-y: auto;
+	@media print {
+		overflow-y: visible;
+	}
 }
 
 @starting-style {
@@ -38,13 +39,19 @@ main:not([hidden]), main:not([hidden]) ~ footer {
 	}
 }
 
-header {
-	margin-bottom: 1em;
+main:not([hidden]),
+main:not([hidden]) ~ footer {
+	transition:
+		opacity 1s ease,
+		translate 1.5s ease,
+		display 1.5s ease allow-discrete;
+	display: initial;
+	opacity: 1;
+	translate: 0 0px;
 }
 
 footer {
 	margin-top: auto;
-	padding-top: 8em;
 }
 
 h1 {
@@ -53,9 +60,8 @@ h1 {
 
 h2 {
 	padding-top: 2em;
-	font-weight: normal;
-
-	/* Always put h2 elements on a new page when printing */
+	/*
+	Always put h2 elements on a new page when printing */
 	@media print {
 		break-before: page;
 	}
