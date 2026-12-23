@@ -37,26 +37,27 @@ html,
 html {
 	background: var(--bg-1);
 	outline-color: var(--accent);
-}
-
-[data-dyslexic="true"] body,
-[data-dyslexic="true"] {
-	font-family: var(--font-stack-dyslexic), var(--font-stack-base) !important;
-}
-
-body {
-	color: var(--text-1);
-}
-
-html {
-	--font-stack-base: "Source Serif 4 Variable", Times, Roboto, sans-serif;
-	--font-stack-mono: "Cascadia Code Variable", ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
-	--font-stack-dyslexic: 'OpenDyslexic', 'Comic Sans MS', 'Comic Sans', 'Open Sans', 'Helvetica Neue', sans-serif;
 	font-family: var(--font-stack-base);
 	&[data-motion="true"] {
 		transition: --accent-hue 2500ms ease-out;
 	}
 	background: var(--bg-1);
+}
+
+:root {
+	--font-stack-base: "Source Serif 4 Variable", Times, Roboto, sans-serif;
+	--font-stack-mono: "Cascadia Code Variable", ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
+	--font-stack-dyslexic: 'OpenDyslexic', 'Comic Sans MS', 'Comic Sans', 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+body {
+	color: var(--text-1);
+	font-family: var(--font-stack-base);
+}
+
+[data-dyslexic="true"] body,
+[data-dyslexic="true"] {
+	font-family: var(--font-stack-dyslexic), var(--font-stack-base) !important;
 }
 
 a {
