@@ -17,4 +17,3 @@ if (config) {
 	}
 	root.setAttribute('data-dyslexic', 'false');
 }
-lucide.createIcons();

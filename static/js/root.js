@@ -13,6 +13,9 @@ marked.use(window.markedAlert.default ? window.markedAlert.default() : window.ma
 const sanitizer = new Sanitizer();
 sanitizer.allowAttribute('class');
 sanitizer.allowAttribute('style');
+//
+//
+lucide.createIcons();
 
 
 
@@ -87,7 +90,6 @@ for (const active of tabs) {
 		shifter(0);
 	});
 }
-
 //
 // Activate the Projects sidebar tab on load
 document.querySelector('[data-directory="projects"]').click();

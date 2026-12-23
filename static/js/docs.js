@@ -17,6 +17,9 @@ sanitizer.allowAttribute('id');
 sanitizer.allowAttribute('src');
 sanitizer.allowElement('img');
 //
+//
+lucide.createIcons();
+//
 // Locate key elements
 const blog = document.querySelector('#blog-tab'),
 	index = document.querySelector('#index-tab'),
