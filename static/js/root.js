@@ -32,10 +32,7 @@ let focus = 1
 async function cardRefetch(active) {
 	const response = await fetch(`/static/html/cards/${active.getAttribute('data-directory')}.html`),
 		html = await response.text();
-	if (!response.ok) throw Error({
-		message: `Cardset for "${active.getAttribute('data-directory')}" does not exist.`,
-		code: 1
-	});
+	if (!response.ok) throw Error(`Cardset for "${active.getAttribute('data-directory')}" does not exist.`);
 	cardsGrid.setHTML(html, { sanitizer });
 	cardsGrid.setAttribute('data-directory', active.getAttribute('data-directory'));
 	//
