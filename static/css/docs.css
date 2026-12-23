@@ -159,9 +159,9 @@ table td {
 	border-top: 1px solid var(--text-1);
 	padding: .5rem;
 	line-height: calc(4rem / 3);
-	max-width: 16ch;
-	@media (min-width: 72ch) {
-		max-width: 24ch;
+	max-width: 16rch;
+	@media (min-width: 72rch) {
+		max-width: 24rch;
 	}
 }
 
