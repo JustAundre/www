@@ -105,9 +105,19 @@ a:has(> svg) {
 	padding: .25em .5em;
 	text-decoration: none;
 	text-align: center;
+	[data-motion="true"] & {
+		transition-duration: 65ms;
+		transition-timing-function: linear;
+		transition-property: color, border-color;
+	}
 	&:hover,
 	&:focus {
 		cursor: pointer;
+		color: var(--accent);
+	}
+	&:active {
+		border-color: var(--accent);
+		background-color: var(--bg-3);
 	}
 }
 
@@ -162,19 +172,14 @@ header {
 		aspect-ratio: 1/1;
 		padding: unset;
 		[data-motion="true"] & {
-			transition-duration: 65ms;
-			transition-timing-function: linear;
 			transition-property: font-size, color, border-color;
 		}
 		&:hover,
 		&:focus {
 			font-size: 110%;
-			color: var(--accent);
-			cursor: pointer;
 		}
 		&:active {
 			font-size: 90%;
-			border-color: var(--accent);
 		}
 	}
 }
