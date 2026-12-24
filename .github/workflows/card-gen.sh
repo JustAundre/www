@@ -5,8 +5,8 @@ template="$(<templates/projects.html)"
 declare -A metadata
 while IFS=$'\n' read -r -d '~' 'metadata[title]' 'metadata[degree]' 'metadata[owner]' 'metadata[repo]'; do
 	# Fetch external metadata
-	echo "i: confirmed reception of project ${metadata['title']@Q}."
-	response="$(curl -s -L -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/${metadata[owner]}/${metadata[repo]}")"
+	echo "i: confirmed processing of project ${metadata['title']@Q}."
+	response="$(curl -s "https://api.github.com/repos/${metadata[owner]}/${metadata[repo]}")"
 	#
 	# Parse JSON for desired metadata
 	# NOT IN USE YET metadata['stargazers_count']="$(jq -r '.stargazers_count' <<<"${response}")"
@@ -34,7 +34,7 @@ while IFS=$'\n' read -r -d '~' 'metadata[title]' 'metadata[degree]' 'metadata[ow
 	#
 	# Export to file
 	echo "${tmp}" >>"projects.html"
-	echo "i: reached end of card (re)generation for project ${metadata['title']@Q}."
+	echo "i: reached end of card generation for project ${metadata['title']@Q}."
 done <metadata/projects.txt
 
 template="$(<templates/guides.html)"
@@ -62,5 +62,5 @@ while IFS='' read -r -d '' document; do
 	#
 	# Export to file
 	echo "${tmp}" >>"guides.html"
-	echo "i: reached end of card (re)generation for guide ${metadata['title']@Q}."
+	echo "i: reached end of card generation for guide ${metadata['title']@Q}."
 done < <(find "${GITHUB_WORKSPACE}/docs/guides" -mindepth 1 -type f -name '*.md' -print0 | sort -z)
