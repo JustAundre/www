@@ -1,0 +1,32 @@
+{
+	"This Website": {
+		"accent-hue": 235,
+		"owner": "JustAundre",
+		"repository": "www"
+	},
+	"Bash Library Functions": {
+		"accent-hue": 0,
+		"owner": "JustAundre",
+		"repository": "bash-lib"
+	},
+	"Linux Security Scripts": {
+		"accent-hue": 160,
+		"owner": "JustAundre",
+		"repository": "linsec"
+	},
+	"Firewall Transcriber": {
+		"accent-hue": 80,
+		"owner": "JustAundre",
+		"repository": "transwall"
+	},
+	"Password Generator": {
+		"accent-hue": 200,
+		"owner": "JustAundre",
+		"repository": "rng-passwd"
+	},
+	"Shellcam": {
+		"accent-hue": 0,
+		"owner": "JustAundre",
+		"repository": "shellcam"
+	}
+}
