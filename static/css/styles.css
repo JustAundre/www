@@ -37,10 +37,10 @@ html {
 	background: var(--bg-1);
 	outline-color: var(--accent);
 	font-family: var(--font-stack-base);
+	background: var(--bg-1);
 	&[data-motion="true"] {
 		transition: --accent-hue 2500ms ease-out;
 	}
-	background: var(--bg-1);
 }
 
 :root {
