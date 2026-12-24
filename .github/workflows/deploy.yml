@@ -40,6 +40,7 @@ jobs:
         run: |
           ./.github/workflows/index-gen.sh docs/projects docs/indexes '  '
           ./.github/workflows/card-gen.sh
+          ./.github/workflows/aggregation.py
 
       - name: Minify
         run: |
