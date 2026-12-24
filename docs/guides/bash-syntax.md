@@ -4,13 +4,15 @@ Learn the simple, advanced and **the weird** about the versatile scripting langu
 Things get complicated fast—*really fast*.
 -->
 
-# A Bash Syntax Guide
+# Bash Syntax Guide
 
 > [!IMPORTANT]
 >
-> This guide depends on your understanding of general concepts in UNIX systems. Hyperlinks & footnotes are added to attempt to supplement this.
+> This guide depends on your understanding of general concepts in UNIX systems.
+> Hyperlinks & footnotes are added to attempt to supplement this.
 >
-> This covers the syntax for shell script, but much of a script's meaning comes from the commands. You'll need to learn the right commands for the job elsewhere.
+> This covers the syntax for shell script, but much of a script's meaning comes from the commands.
+> You'll need to learn the right commands for the job elsewhere.
 
 ## Help You Help Yourself
 
