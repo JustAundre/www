@@ -1,32 +1,38 @@
-{
-	"This Website": {
-		"accent-hue": 235,
+[
+	{
+		"name": "This Website",
 		"owner": "JustAundre",
-		"repository": "www"
+		"repository": "www",
+		"accent_hue": 235
 	},
-	"Bash Library Functions": {
-		"accent-hue": 0,
+	{
+		"name": "Bash Library Functions",
 		"owner": "JustAundre",
-		"repository": "bash-lib"
+		"repository": "bash-lib",
+		"accent_hue": 0
 	},
-	"Linux Security Scripts": {
-		"accent-hue": 160,
+	{
+		"name": "Linux Security Scripts",
 		"owner": "JustAundre",
-		"repository": "linsec"
+		"repository": "linsec",
+		"accent_hue": 160
 	},
-	"Firewall Transcriber": {
-		"accent-hue": 80,
+	{
+		"name": "Firewall Transcriber",
 		"owner": "JustAundre",
-		"repository": "transwall"
+		"repository": "transwall",
+		"accent_hue": 80
 	},
-	"Password Generator": {
-		"accent-hue": 200,
+	{
+		"name": "Password Generator",
 		"owner": "JustAundre",
-		"repository": "rng-passwd"
+		"repository": "rng-passwd",
+		"accent_hue": 200
 	},
-	"Shellcam": {
-		"accent-hue": 0,
+	{
+		"name": "Shellcam",
 		"owner": "JustAundre",
-		"repository": "shellcam"
+		"repository": "shellcam",
+		"accent_hue": 0
 	}
-}
+]
