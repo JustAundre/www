@@ -2,8 +2,6 @@
 150
 Learn the simple, advanced and **the weird** about the versatile scripting language for server administration and personal automation.
 Things get complicated fast—*really fast*.
-November 27, 2026
-November 29, 2026
 -->
 
 # A Bash Syntax Guide
