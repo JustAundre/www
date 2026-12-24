@@ -23,6 +23,13 @@ jobs:
         with:
           ref: main
           submodules: recursive
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          pip install css-html-js-minify requests
 
       - name: Configure Git
         run: |
@@ -34,13 +41,8 @@ jobs:
           ./.github/workflows/index-gen.sh docs/projects docs/indexes '  '
           ./.github/workflows/card-gen.sh
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
       - name: Minify
         run: |
-          pip install css-html-js-minify
           css-html-js-minify --overwrite --multiple ./
 
       - name: Publish to min
