@@ -1,0 +1,43 @@
+{
+	"appearance": {
+		"color-scheme": {
+			"type": "dropdown",
+			"options": [
+				"System",
+				"Light",
+				"Dark"
+			],
+			"description": "Flippity floppity, it's a light switch!"
+		}
+	},
+	"accessibility": {
+		"transitions-and-motion": {
+			"type": "dropdown",
+			"options": [
+				"System",
+				"On",
+				"Off"
+			],
+			"description": "\"You spin me right 'round, baby, right 'round\""
+		},
+		"color-filters": {
+			"type": "dropdown",
+			"options": [
+				"None",
+				"Deuteranopia (without green)",
+				"Protanopia (without red)",
+				"Tritanopia (without blue)"
+			],
+			"description": "For all my colorblind friends out there!"
+		},
+		"grayscale": {
+			"type": "slider",
+			"bounds": {
+				"steps": 20,
+				"min": 0,
+				"max": 1
+			},
+			"description": "Is it a bit too much (or not enough) for you? You can tone it down here."
+		}
+	}
+}
