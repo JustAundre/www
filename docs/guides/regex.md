@@ -1,10 +1,7 @@
-<!--
-280
+# Regex Crash Course
+
 Learn the syntax behind the versatile text selection engine that powers many of my projects behind the scenes.
 If you're looking to test your regex, try [**Regex101**](https://regex101.com)!
--->
-
-# Regex Crash Course
 
 ## Anchors
 
@@ -22,8 +19,7 @@ If you're looking to test your regex, try [**Regex101**](https://regex101.com)!
 
 > [!IMPORTANT]
 >
-> You need to escape certain special characters that Regex usually interprets with *backslashes* `\` to interpret them literally (i.e. `\.` matches a literal period)
-> such as parenthesis `()`, square brackets `[]`, curly brackets `{}`, the up caret `^`, a backslash `\`, etc.
+> You need to escape certain special characters that Regex usually interprets with *backslashes* `\` to interpret them literally (i.e. `\.` matches a literal period) such as parenthesis `()`, square brackets `[]`, curly brackets `{}`, the up caret `^`, a backslash `\`, etc.
 
 > [!NOTE]
 >
