@@ -9,7 +9,7 @@
 	inherits: true;
 }
 
-/* html, = default to dark theme if invalid value is found */
+/* html = default to dark theme if invalid value is found */
 html,
 [data-theme='dark'],
 [data-theme='dark'] .divergent-accent {
