@@ -9,14 +9,15 @@ while IFS=$'\n' read -r -d '~' 'metadata[title]' 'metadata[degree]' 'metadata[ow
 	response="$(curl -s -L -H 'Accept: application/vnd.github+json' "https://api.github.com/repos/${metadata[owner]}/${metadata[repo]}")"
 	#
 	# Parse JSON for desired metadata
+	# NOT IN USE YET metadata['stargazers_count']="$(jq -r '.stargazers_count' <<<"${response}")"
 	merged_description="$(jq -r '.description' <<<"${response}")"
 	[[ ${merged_description} =~ ^(.*?)' // ' ]]
 	metadata['description']="${BASH_REMATCH[1]}"
 	[[ ${merged_description} =~ ' // '(.*?)$ ]]
 	metadata['subtext']="${BASH_REMATCH[1]}"
 	metadata['source_url']="$(jq -r '.html_url' <<<"${response}")"
-	metadata['stargazers_count']="$(jq -r '.stargazers_count' <<<"${response}")"
 	metadata['license_name']="$(jq -r '.license.name' <<<"${response}")"
+	metadata['license_url']="$(curl -s "$(jq -r .license.url <<<"${response}")" | jq -r .html_url)"
 	#
 	# Construct Wiki URL
 	metadata['wiki_url']="/docs/?q=projects/${metadata['repo']}/Home.md"
@@ -27,6 +28,7 @@ while IFS=$'\n' read -r -d '~' 'metadata[title]' 'metadata[degree]' 'metadata[ow
 	tmp="${tmp/'SOURCE_URL'/"${metadata['source_url']}"}"
 	tmp="${tmp/'WIKI_URL'/"${metadata['wiki_url']}"}"
 	tmp="${tmp/'LICENSE_NAME'/"${metadata['license_name']}"}"
+	tmp="${tmp/'LICENSE_URL'/"${metadata['license_url']}"}"
 	tmp="${tmp/'DESCRIPTION'/"${metadata['description']}"}"
 	tmp="${tmp/'SUBTEXT'/"${metadata['subtext']}"}"
 	#
