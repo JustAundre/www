@@ -1,7 +1,10 @@
 # Bash Syntax Guide
 
-Learn the simple, advanced and **the weird** about the versatile scripting language for server administration and personal automation.
-Things get complicated fast—*really fast*.
+<!--METADATA
+accent-hue: 260
+description: Learn the simple, advanced and **the weird** about the versatile scripting language for server administration and personal automation.
+subtext: Things get complicated fast—*really fast*.
+METADATA-->
 
 > [!IMPORTANT]
 >

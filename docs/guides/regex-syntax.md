@@ -1,7 +1,10 @@
 # Regex Crash Course
 
-Learn the syntax behind the versatile text selection engine that powers many of my projects behind the scenes.
-If you're looking to test your regex, try [**Regex101**](https://regex101.com)!
+<!--METADATA
+accent-hue: 120
+description: Learn the syntax behind the versatile text selection engine that powers many of my projects behind the scenes.
+subtext: If you're looking to test your regex, try [**Regex101**](https://regex101.com)!
+METADATA-->
 
 ## Anchors
 
