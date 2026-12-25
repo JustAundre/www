@@ -18,7 +18,7 @@ def formatWarn(path, line):
 # Loop over each filepath
 blogs = []
 dir = "docs/guides"
-for filename in os.listdir("docs/guides"):
+for filename in os.listdir(dir):
 	# Open each filepath
 	path = f"{dir}/{filename}"
 	lineCount = 0
@@ -82,6 +82,9 @@ for filename in os.listdir("docs/guides"):
 	)
 	lines = proc.stdout.strip().splitlines()
 	blog["creation-timestamp"] = int(lines[-1]) if lines else None
+	#
+	# Create link
+	blog["url"] = f"/docs/?q={path[5:]}"
 	#
 	# Attach data
 	blogs.append(blog)
