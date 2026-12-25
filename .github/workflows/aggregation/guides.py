@@ -60,8 +60,6 @@ for filename in os.listdir(dir):
 					formatWarn(path, lineCount)
 					continue
 				blog[keyValuePair[1]] = keyValuePair[2]
-			else:
-					continue
 	#
 	# Get change date
 	proc = subprocess.run(
