@@ -30,7 +30,33 @@
 		<button class="sidebar-tab" data-directory="blogs">Blogs</button>
 		<button class="sidebar-tab" data-directory="guides">Guides</button>
 	</ul>
-	<ul id="card-grid"></ul>
+	<ul id="card-grid">
+		<template id="guide-card-template">
+			<li class="card divergent-accent">
+				<h2><a href="#">TITLE</a></h2>
+				<p class="dates">
+					<span class="subtext release"></span>
+					<span class="subtext revision"></span>
+				</p>
+				<p class="description"></p>
+				<p class="subtext postscript"></p>
+			</li>
+		</template>
+		<template id="project-card-template">
+			<li class="card divergent-accent">
+				<h2 class="title"></h2>
+				<p class="links">
+					<a href="LICENSE_URL"></a>
+					<span class="divider"></span>
+					<a href="SOURCE_URL"></a>
+					<span class="divider"></span>
+					<a href="WIKI_URL"></a>
+				</p>
+				<p class="description"></p>
+				<p class="subtext postscript"></p>
+			</li>
+		</template>
+	</ul>
 	<div id="background"></div>
 	<footer id="root-footer">
 	</footer>
