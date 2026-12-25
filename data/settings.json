@@ -1,6 +1,7 @@
 {
-	"appearance": {
-		"color-scheme": {
+	"appearance": [
+		{
+			"name": "color-scheme",
 			"type": "dropdown",
 			"options": [
 				"System",
@@ -9,9 +10,10 @@
 			],
 			"description": "Flippity floppity, it's a light switch!"
 		}
-	},
-	"accessibility": {
-		"transitions-and-motion": {
+	],
+	"accessibility": [
+		{
+			"name": "transitions-and-motion",
 			"type": "dropdown",
 			"options": [
 				"System",
@@ -20,24 +22,15 @@
 			],
 			"description": "\"You spin me right 'round, baby, right 'round\""
 		},
-		"color-filters": {
-			"type": "dropdown",
-			"options": [
-				"None",
-				"Deuteranopia (without green)",
-				"Protanopia (without red)",
-				"Tritanopia (without blue)"
-			],
-			"description": "For all my colorblind friends out there!"
-		},
-		"grayscale": {
+		{
+			"name": "saturation",
 			"type": "slider",
 			"bounds": {
 				"steps": 20,
 				"min": 0,
-				"max": 1
+				"max": 2
 			},
-			"description": "Is it a bit too much (or not enough) for you? You can tone it down here."
+			"description": "If the colors a bit too much (or not enough), you can tone it down here."
 		}
-	}
+	]
 }
