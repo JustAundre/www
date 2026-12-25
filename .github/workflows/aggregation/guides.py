@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import subprocess
 
 
 
@@ -20,16 +21,13 @@ dir = "docs/guides"
 for filename in os.listdir("docs/guides"):
 	# Open each filepath
 	path = f"{dir}/{filename}"
+	lineCount = 0
+	blog = {}
+	reading = False
 	with open(path, "r", encoding="utf-8") as file:
-		# (Re)set line count & per-blog metadata
-		lineCount = 0
-		blog = {}
-		reading = False
 		for line in file:
-			# Increment line count
+			# Increment line count & strip trailing whitespace
 			lineCount+=1
-			#
-			# Strip trailing whitespace
 			line = line.rstrip()
 			#
 			# Check for title
@@ -63,8 +61,30 @@ for filename in os.listdir("docs/guides"):
 					continue
 				blog[keyValuePair[1]] = keyValuePair[2]
 			else:
-				continue
-		blogs.append(blog)
+					continue
+	#
+	# Get change date
+	proc = subprocess.run(
+		["git", "log", "-n", "1", "--format=%at", "--", path],
+		capture_output=True,
+		text=True,
+		check=True
+	)
+	lines = proc.stdout.strip().splitlines()
+	blog["modification-timestamp"] = int(lines[0]) if lines else None
+	#
+	# Get creation date
+	proc = subprocess.run(
+		["git", "log", "--diff-filter=A", "--format=%at", "--", path],
+		capture_output=True,
+		text=True,
+		check=True
+	)
+	lines = proc.stdout.strip().splitlines()
+	blog["creation-timestamp"] = int(lines[-1]) if lines else None
+	#
+	# Attach data
+	blogs.append(blog)
 #
 # Write data
 with open("data/guides.json", "w+", encoding="utf-8") as file:
