@@ -39,7 +39,6 @@ jobs:
       - name: Generate indexes and cards
         run: |
           ./.github/workflows/index-gen.sh docs/projects docs/indexes '  '
-          ./.github/workflows/card-gen.sh
           ./.github/workflows/aggregation/projects.py
           ./.github/workflows/aggregation/guides.py
 
