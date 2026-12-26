@@ -8,6 +8,5 @@ function commitConfig() {
 		config = { theme, motion };
 	root.setAttribute("data-theme", theme);
 	root.setAttribute("data-motion", motion);
-	root.setAttribute("data-dyslexic", dyslexic);
 	localStorage.setItem("config", JSON.stringify(config));
 }
