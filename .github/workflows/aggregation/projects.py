@@ -37,8 +37,8 @@ with open(path, "r", encoding="utf-8") as file:
 			project["description"] = split.group(1)
 			project["subtext"] = split.group(2)
 
-		project["license_url"] = None
-		project["license_name"] = None
+		project["licenseUrl"] = None
+		project["licenseName"] = None
 		if volatile_metadata["license"] != None:
 			response = requests.get(
 				volatile_metadata["license"]["url"],
@@ -46,11 +46,11 @@ with open(path, "r", encoding="utf-8") as file:
 			)
 			response.raise_for_status()
 			license_metadata = response.json()
-			project["license_url"] = license_metadata["html_url"]
-			project["license_name"] = volatile_metadata["license"]["name"]
+			project["licenseUrl"] = license_metadata["html_url"]
+			project["licenseName"] = volatile_metadata["license"]["name"]
 
-		project["source_url"] = volatile_metadata["html_url"]
-		project["wiki_url"] = f"/docs/?q=projects/{project["repository"]}/Home.md"
+		project["sourceUrl"] = volatile_metadata["html_url"]
+		project["wikiUrl"] = f"/docs/?q=projects/{project["repository"]}/Home.md"
 #
 # Write data
 with open("data/projects.json", "w+", encoding="utf-8") as file:

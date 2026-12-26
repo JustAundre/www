@@ -69,7 +69,7 @@ for filename in os.listdir(dir):
 		check=True
 	)
 	lines = proc.stdout.strip().splitlines()
-	blog["modification-timestamp"] = int(lines[0]) if lines else None
+	blog["modificationTimestamp"] = int(lines[0]) if lines else None
 	#
 	# Get creation date
 	proc = subprocess.run(
@@ -79,7 +79,7 @@ for filename in os.listdir(dir):
 		check=True
 	)
 	lines = proc.stdout.strip().splitlines()
-	blog["creation-timestamp"] = int(lines[-1]) if lines else None
+	blog["creationTimestamp"] = int(lines[-1]) if lines else None
 	#
 	# Create link
 	blog["url"] = f"/docs/?q={path[5:]}"
