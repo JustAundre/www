@@ -85,10 +85,10 @@ function listenerReset(parent) {
 	for (const element of parent.querySelectorAll(".divergent-accent")) {
 		element.addEventListener("mouseenter", () => {
 			if (root.getAttribute("data-motion") == "true") {
-				root.setAttribute("style", element.getAttribute("style"));
+				root.style.setProperty("--accent-hue", element.style.getPropertyValue("--accent-hue"));
 			}
 		});
-		element.addEventListener("mouseleave", () => root.setAttribute("style", ""));
+		element.addEventListener("mouseleave", () => root.style.removeProperty("--accent-hue"));
 	}
 }
 //
