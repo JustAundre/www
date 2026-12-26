@@ -20,17 +20,64 @@ const tabs = document.querySelectorAll("#tabs>.sidebar-tab"),
 let focus = 1
 //
 //
-async function cardRefetch(active) {
-	const response = await fetch(`/static/html/cards/${active.getAttribute("data-directory")}.html`),
-		html = await response.text();
-	if (!response.ok) throw Error(`Cardset for "${active.getAttribute("data-directory")}" does not exist.`);
-	cardsGrid.setHTML(html, { sanitizer });
-	cardsGrid.setAttribute("data-directory", active.getAttribute("data-directory"));
-	//
-	// Render Markdown for all text content
-	for (const md of cardsGrid.querySelectorAll(".postscript, .description")) {
-		md.setHTML(marked.parse(md.innerHTML), { sanitizer });
+function unixDatify(unixSeconds) {
+	return new Date(unixSeconds * 1000).toLocaleDateString(undefined, {
+		month: "short",
+		day: "numeric",
+		year: "numeric",
+	})
+}
+//
+//
+async function cardRefetch(parent, active) {
+	for (card of parent.querySelectorAll("li.card")) {
+		card.remove();
 	}
+	const dir = active.getAttribute("data-directory"),
+		response = await fetch(`/data/${dir}.json`);
+	if (!response.ok) throw Error(`Data for "${dir}" does not exist.`);
+	const data = JSON.parse(await response.text());
+	for (const cardData of data) {
+		const clone = document.querySelector(`#${dir}-card-template`).content.cloneNode(true);
+		let elements = {};
+		elements["card"] = clone.querySelector("li.card");
+		elements["title"] = elements["card"].querySelector(".title a");
+		elements["titleAlt"] = elements["card"].querySelector(".title");
+		elements["license"] = elements["card"].querySelector(".links .license");
+		elements["source"] = elements["card"].querySelector(".links .source");
+		elements["wiki"] = elements["card"].querySelector(".links .wiki");
+		elements["release"] = elements["card"].querySelector(".release");
+		elements["revision"] = elements["card"].querySelector(".revision");
+		elements["description"] = elements["card"].querySelector(".description");
+		elements["postscript"] = elements["card"].querySelector(".postscript");
+		elements["card"].style.setProperty("--accent-hue", String(cardData.accentHue));
+		if (elements["title"]) {
+			elements["title"].href = cardData.url;
+			elements["title"].textContent = cardData.title;
+		} else if (elements["titleAlt"]) {
+			elements["titleAlt"].textContent = cardData.title;
+		}
+		if (elements["license"]) {
+			elements["license"].textContent = cardData.licenseName;
+			elements["license"].setAttribute("href", cardData.licenseUrl);
+		}
+		if (elements["source"]) {
+			elements["source"].setAttribute("href", cardData.sourceUrl);
+		}
+		if (elements["wiki"]) {
+			elements["wiki"].setAttribute("href", cardData.wikiUrl);
+		}
+		if (elements["release"]) {
+			elements["release"].textContent = `Created ${unixDatify(cardData.creationTimestamp)}`;
+		}
+		if (elements["revision"]) {
+			elements["revision"].textContent = `Revised ${unixDatify(cardData.modificationTimestamp)}`;
+		}
+		elements["description"].setHTML(marked.parse(cardData.description), { sanitizer });
+		elements["postscript"].setHTML(marked.parse(cardData.subtext), { sanitizer });
+		parent.appendChild(clone)
+	}
+	parent.setAttribute("data-directory", active.getAttribute("data-directory"));
 }
 //
 //
@@ -72,7 +119,7 @@ for (const active of tabs) {
 	active.addEventListener("click", async () => {
 		for (const tab of tabs) tab.removeAttribute("aria-current");
 		active.setAttribute("aria-current", "");
-		await cardRefetch(active);
+		await cardRefetch(cardsGrid, active);
 		listenerReset(cardsGrid);
 		focus = Array.from(active.parentElement.children).indexOf(active) + 1;
 		shifter(0);
