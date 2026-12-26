@@ -3,36 +3,36 @@
 		"title": "This Website",
 		"owner": "JustAundre",
 		"repository": "www",
-		"accent_hue": 235
+		"accentHue": 235
 	},
 	{
 		"title": "Bash Library Functions",
 		"owner": "JustAundre",
 		"repository": "bash-lib",
-		"accent_hue": 0
+		"accentHue": 0
 	},
 	{
 		"title": "Linux Security Scripts",
 		"owner": "JustAundre",
 		"repository": "linsec",
-		"accent_hue": 160
+		"accentHue": 160
 	},
 	{
 		"title": "Firewall Transcriber",
 		"owner": "JustAundre",
 		"repository": "transwall",
-		"accent_hue": 80
+		"accentHue": 80
 	},
 	{
 		"title": "Password Generator",
 		"owner": "JustAundre",
 		"repository": "rng-passwd",
-		"accent_hue": 200
+		"accentHue": 200
 	},
 	{
 		"title": "Shellcam",
 		"owner": "JustAundre",
 		"repository": "shellcam",
-		"accent_hue": 0
+		"accentHue": 0
 	}
 ]

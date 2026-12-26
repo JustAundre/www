@@ -1,7 +1,7 @@
 # Regex Crash Course
 
 <!--METADATA
-accent-hue: 120
+accentHue: 120
 description: Learn the syntax behind the versatile text selection engine that powers many of my projects behind the scenes.
 subtext: If you're looking to test your regex, try [**Regex101**](https://regex101.com)!
 METADATA-->
