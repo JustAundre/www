@@ -24,8 +24,8 @@ function unixDatify(unixSeconds) {
 	return new Date(unixSeconds * 1000).toLocaleDateString(undefined, {
 		month: "short",
 		day: "numeric",
-		year: "numeric",
-	})
+		year: "numeric"
+	});
 }
 //
 //
@@ -75,7 +75,7 @@ async function cardRefetch(parent, active) {
 		}
 		elements["description"].setHTML(marked.parse(cardData.description), { sanitizer });
 		elements["postscript"].setHTML(marked.parse(cardData.subtext), { sanitizer });
-		parent.appendChild(clone)
+		parent.appendChild(clone);
 	}
 	parent.setAttribute("data-directory", active.getAttribute("data-directory"));
 }
@@ -97,9 +97,9 @@ function shifter(offset) {
 	const target = document.querySelector(`#tabs > :nth-child(${focus + offset})`);
 	if (target) {
 		target.scrollIntoView();
-		focus+=offset
+		focus += offset;
 	} else {
-		throw Error(`A ${focus + offset}nth child does not exist.`)
+		throw Error(`A ${focus + offset}nth child does not exist.`);
 	}
 }
 
