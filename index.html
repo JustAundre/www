@@ -30,33 +30,40 @@
 		<button class="sidebar-tab" data-directory="blogs">Blogs</button>
 		<button class="sidebar-tab" data-directory="guides">Guides</button>
 	</ul>
+	<template id="default-card-template">
+		<li class="card divergent-accent">
+			<h2 class="title"></h2>
+			<p class="description"></p>
+			<p class="subtext postscript"></p>
+		</li>
+	</template>
+	<template id="guides-card-template">
+		<li class="card divergent-accent">
+			<h2 class="title"></h2>
+			<p class="dates">
+				<span class="subtext release"></span>
+				<span class="divider"></span>
+				<span class="subtext revision"></span>
+			</p>
+			<p class="description"></p>
+			<p class="subtext postscript"></p>
+		</li>
+	</template>
+	<template id="projects-card-template">
+		<li class="card divergent-accent">
+			<h2 class="title"></h2>
+			<p class="links">
+				<a class="license"></a>
+				<span class="divider"></span>
+				<a class="source">GitHub</a>
+				<span class="divider"></span>
+				<a class="wiki">Wiki</a>
+			</p>
+			<p class="description"></p>
+			<p class="subtext postscript"></p>
+		</li>
+	</template>
 	<ul id="card-grid">
-		<template id="guides-card-template">
-			<li class="card divergent-accent">
-				<h2 class="title"><a href="#">TITLE</a></h2>
-				<p class="dates">
-					<span class="subtext release"></span>
-					<span class="divider"></span>
-					<span class="subtext revision"></span>
-				</p>
-				<p class="description"></p>
-				<p class="subtext postscript"></p>
-			</li>
-		</template>
-		<template id="projects-card-template">
-			<li class="card divergent-accent">
-				<h2 class="title"></h2>
-				<p class="links">
-					<a class="license"></a>
-					<span class="divider"></span>
-					<a class="source">GitHub</a>
-					<span class="divider"></span>
-					<a class="wiki">Wiki</a>
-				</p>
-				<p class="description"></p>
-				<p class="subtext postscript"></p>
-			</li>
-		</template>
 	</ul>
 	<div id="background"></div>
 	<footer id="root-footer">
