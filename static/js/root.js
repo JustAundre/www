@@ -128,7 +128,15 @@ for (const active of tabs) {
 		focus = Array.from(active.parentElement.children).indexOf(active) + 1;
 		shifter(0);
 	});
+	//
+	// Disable non-functional entries
+	(async function () {
+		const check = await fetch(`/data/${active.getAttribute("data-directory")}.json`, { method: "HEAD" });
+		if (check.ok) {
+			active.removeAttribute("disabled");
+		}
+		//
+		// Activate the Projects sidebar tab on load
+		document.querySelector(`[data-directory="projects"]`).click();
+	})();
 }
-//
-// Activate the Projects sidebar tab on load
-document.querySelector(`[data-directory="projects"]`).click();
