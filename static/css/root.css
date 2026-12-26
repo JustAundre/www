@@ -79,6 +79,12 @@ ul {
 		h2 {
 			text-align: center;
 		}
+		.description {
+			padding: 1em 0;
+			margin: auto;
+		}
+	}
+	&[data-directory="projects"] > .card {
 		.links {
 			display: flex;
 			justify-content: space-evenly;
@@ -90,9 +96,18 @@ ul {
 				}
 			}
 		}
-		.description {
-			padding: 1em 0;
-			margin: auto;
+	}
+	&[data-directory="guides"] > .card {
+		.dates {
+			display: flex;
+			justify-content: space-evenly;
+			flex-direction: row;
+			@media (max-width: 52ch) {
+				flex-direction: column;
+				.divider {
+					display: none;
+				}
+			}
 		}
 	}
 }
