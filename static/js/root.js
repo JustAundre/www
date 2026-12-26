@@ -29,59 +29,97 @@ function unixDatify(unixSeconds) {
 }
 //
 //
+function setOptionalLink(element, href, text) {
+	if (!element) return;
+	if (text !== undefined) element.textContent = text;
+	if (href) {
+		element.setAttribute("href", href);
+	} else {
+		element.removeAttribute("href");
+	}
+}
+//
+//
+function renderMarkdown(parent, markdown = "") {
+	if (!parent) return;
+	const html = marked.parse(markdown) || markdown;
+	if (typeof parent.setHTML === "function" && typeof sanitizer !== "undefined") {
+		parent.setHTML(html, { sanitizer });
+	} else {
+		parent.textContent = markdown;
+	}
+}
+//
+//
+function buildCard(cardData, index, totalCount, template) {
+	const fragment = template.content.cloneNode(true);
+	const card = fragment.querySelector(".card");
+	if (!card) return fragment;
+	const step = index + 1;
+	const intervalMs = totalCount > 0 ? (500 / totalCount) * step : 0;
+	if (cardData.accentHue !== undefined) {
+		card.style.setProperty("--accent-hue", cardData.accentHue);
+	}
+	card.style.setProperty("--data-interval", `${intervalMs}ms`);
+	const titleElement = card.querySelector(".title"),
+		titleText = cardData.title,
+		releaseElement = card.querySelector(".release"),
+		revisionElement = card.querySelector(".revision");
+	if (titleElement) {
+		if (cardData.url) {
+			const link = document.createElement("a");
+			link.href = cardData.url;
+			link.textContent = titleText;
+			titleElement.replaceChildren(link);
+		} else {
+			titleElement.textContent = titleText;
+		}
+	}
+	setOptionalLink(
+		card.querySelector(".links .license"),
+		cardData.licenseUrl,
+		cardData.licenseName
+	);
+	setOptionalLink(card.querySelector(".links .source"), cardData.sourceUrl);
+	setOptionalLink(card.querySelector(".links .wiki"), cardData.wikiUrl);
+	if (releaseElement && cardData.creationTimestamp !== undefined) {
+		releaseElement.textContent = `Created ${unixDatify(cardData.creationTimestamp)}`;
+	}
+	if (revisionElement && cardData.modificationTimestamp !== undefined) {
+		revisionElement.textContent = `Revised ${unixDatify(cardData.modificationTimestamp)}`;
+	}
+	renderMarkdown(card.querySelector(".description"), cardData.description);
+	renderMarkdown(card.querySelector(".postscript"), cardData.subtext);
+	return fragment;
+}
+//
+//
 async function cardRefetch(parent, active) {
-	const dir = active.getAttribute("data-directory"),
-		response = await fetch(`/data/${dir}.json`),
-		data = JSON.parse(await response.text()),
-		interval = 1000 / data.length;
-	let i = 0;
-	if (!response.ok) throw Error(`Data for "${dir}" does not exist.`);
-	for (card of parent.querySelectorAll("li.card")) {
-		card.remove();
+	const template = document.getElementById(`${active}-card-template`) ?? document.getElementById("default-card-template");
+	if (!template) {
+		console.warn(`No card template found for "${active}" or default.`);
+		return;
 	}
-	for (const cardData of data) {
-		i++
-		const clone = document.querySelector(`#${dir}-card-template`).content.cloneNode(true);
-		let elements = {};
-		elements["card"] = clone.querySelector("li.card");
-		elements["title"] = elements["card"].querySelector(".title a");
-		elements["titleAlt"] = elements["card"].querySelector(".title");
-		elements["license"] = elements["card"].querySelector(".links .license");
-		elements["source"] = elements["card"].querySelector(".links .source");
-		elements["wiki"] = elements["card"].querySelector(".links .wiki");
-		elements["release"] = elements["card"].querySelector(".release");
-		elements["revision"] = elements["card"].querySelector(".revision");
-		elements["description"] = elements["card"].querySelector(".description");
-		elements["postscript"] = elements["card"].querySelector(".postscript");
-		elements["card"].style.setProperty("--accent-hue", cardData.accentHue);
-		elements["card"].style.setProperty("--data-interval", `${interval * i}ms`);
-		if (elements["title"]) {
-			elements["title"].href = cardData.url;
-			elements["title"].textContent = cardData.title;
-		} else if (elements["titleAlt"]) {
-			elements["titleAlt"].textContent = cardData.title;
+	let data;
+	try {
+		const response = await fetch(`/data/${active}.json`);
+		if (!response.ok) {
+			throw new Error(`HTTP ${response.status} while fetching: /data/${active}.json`);
 		}
-		if (elements["license"]) {
-			elements["license"].textContent = cardData.licenseName;
-			elements["license"].setAttribute("href", cardData.licenseUrl);
-		}
-		if (elements["source"]) {
-			elements["source"].setAttribute("href", cardData.sourceUrl);
-		}
-		if (elements["wiki"]) {
-			elements["wiki"].setAttribute("href", cardData.wikiUrl);
-		}
-		if (elements["release"]) {
-			elements["release"].textContent = `Created ${unixDatify(cardData.creationTimestamp)}`;
-		}
-		if (elements["revision"]) {
-			elements["revision"].textContent = `Revised ${unixDatify(cardData.modificationTimestamp)}`;
-		}
-		elements["description"].setHTML(marked.parse(cardData.description), { sanitizer });
-		elements["postscript"].setHTML(marked.parse(cardData.subtext), { sanitizer });
-		parent.appendChild(clone);
+		data = await response.json();
+	} catch (err) {
+		console.error(err);
+		return;
 	}
-	parent.setAttribute("data-directory", active.getAttribute("data-directory"));
+	if (!Array.isArray(data)) {
+		console.error(`Expected an array in /data/${active}.json`);
+		return;
+	}
+	parent.setAttribute("data-directory", active);
+	const nextCards = data.map((cardData, index) =>
+		buildCard(cardData, index, data.length, template)
+	);
+	parent.replaceChildren(...nextCards);
 }
 //
 //
@@ -117,13 +155,12 @@ function shifter(offset) {
 // Provide functionality to horizontal scrollers
 shifterRight.addEventListener("click", () => shifter(1));
 shifterLeft.addEventListener("click", () => shifter(-1));
-//
-// Swap out cards when a new tab is selected
 for (const active of tabs) {
+	// Swap out cards when a new tab is selected
 	active.addEventListener("click", async () => {
 		for (const tab of tabs) tab.removeAttribute("aria-current");
 		active.setAttribute("aria-current", "");
-		await cardRefetch(cardsGrid, active);
+		await cardRefetch(cardsGrid, active.getAttribute("data-directory"));
 		listenerReset(cardsGrid);
 		focus = Array.from(active.parentElement.children).indexOf(active) + 1;
 		shifter(0);
