@@ -60,6 +60,16 @@ ul {
 		min-height: 24ch;
 		margin: auto;
 		padding: 1em;
+		[data-motion="true"] & {
+			@starting-style {
+				opacity: 0;
+				transform: translateY(50%);
+			}
+			transition-duration: 500ms;
+			transition-timing-function: ease-out;
+			transition-property: opacity transform;
+			transition-delay: var(--data-interval);
+		}
 		@media (max-height: 28ch) or (max-width: 52ch) {
 			width: 100%;
 			min-height: 24ch;

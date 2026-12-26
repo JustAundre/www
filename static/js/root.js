@@ -30,14 +30,17 @@ function unixDatify(unixSeconds) {
 //
 //
 async function cardRefetch(parent, active) {
+	const dir = active.getAttribute("data-directory"),
+		response = await fetch(`/data/${dir}.json`),
+		data = JSON.parse(await response.text()),
+		interval = 1000 / data.length;
+	let i = 0;
+	if (!response.ok) throw Error(`Data for "${dir}" does not exist.`);
 	for (card of parent.querySelectorAll("li.card")) {
 		card.remove();
 	}
-	const dir = active.getAttribute("data-directory"),
-		response = await fetch(`/data/${dir}.json`);
-	if (!response.ok) throw Error(`Data for "${dir}" does not exist.`);
-	const data = JSON.parse(await response.text());
 	for (const cardData of data) {
+		i++
 		const clone = document.querySelector(`#${dir}-card-template`).content.cloneNode(true);
 		let elements = {};
 		elements["card"] = clone.querySelector("li.card");
@@ -50,7 +53,8 @@ async function cardRefetch(parent, active) {
 		elements["revision"] = elements["card"].querySelector(".revision");
 		elements["description"] = elements["card"].querySelector(".description");
 		elements["postscript"] = elements["card"].querySelector(".postscript");
-		elements["card"].style.setProperty("--accent-hue", String(cardData.accentHue));
+		elements["card"].style.setProperty("--accent-hue", cardData.accentHue);
+		elements["card"].style.setProperty("--data-interval", `${interval * i}ms`);
 		if (elements["title"]) {
 			elements["title"].href = cardData.url;
 			elements["title"].textContent = cardData.title;
