@@ -117,7 +117,7 @@ echo "${bar}" # Result: "Hello! This string is single quoted and will not be int
 
 ### Standard Arrays
 
-You define an array almost like a standard string but with the opening `(` and closing `)` parenthesis with the values of the array sandwhiched between, _preferably_ quoted as the values need to be separated with some kind of whitespace.
+You define an array almost like a standard string but with the opening `(` and closing `)` parenthesis with the values of the array sandwiched between, _preferably_ quoted as the values need to be separated with some kind of whitespace.
 
 ```bash
 example_array=(
@@ -210,7 +210,7 @@ See below for examples of both:
   ```bash
   # Loops over each item in an array as expected
   for item in "${example_array[@]}"; do
-    echo "Recieved item: ${item}"
+    echo "Received item: ${item}"
   done
   #
   # Don't do this:
@@ -375,7 +375,7 @@ The opening angle bracket `<` feeds data into the command to the left from the f
 
 ```bash
 while read -r line; do
-	echo "Line recieved: ${line}"
+	echo "Line received: ${line}"
 done <'data.txt'
 ```
 

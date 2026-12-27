@@ -2,7 +2,7 @@
 
 ## To-Do
 
-- [ ] Create new About Me page independant of `/docs/`
+- [ ] Create new About Me page independent of `/docs/`
 - [ ] Finish cards for all sections on homepage
 - [ ] Switch back to self-hosting all assets
 - [ ] Make settings page generated on the client-side by parsing fetched JSON data for structure

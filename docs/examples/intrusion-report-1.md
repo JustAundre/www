@@ -1,6 +1,6 @@
 # Intrusion Report
 
-Team 5 — Johnlee's Strongest Soliders
+Team 5 — Johnlee's Strongest Soldiers
 
 2026 December 5th, 10 AM.
 
