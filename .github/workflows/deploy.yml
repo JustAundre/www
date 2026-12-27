@@ -51,12 +51,6 @@ jobs:
       - name: Minify
         run: |
           minify -r -o ./ ./
-          while IFS= read -r -d '' img; do {
-            cwebp -near_lossless 70 -m 6 "${img}" -o "${img}"
-          } & done < <(
-            find static/media -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.tif" -o -iname "*.tiff" \) -print0
-          )
-          wait
 
       - name: Publish to min
         run: |
