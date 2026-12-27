@@ -121,10 +121,10 @@ You define an array almost like a standard string but with the opening `(` and c
 
 ```bash
 example_array=(
-	'test'
-	'abc'
-	'123'
-	'xyz'
+  'test'
+  'abc'
+  '123'
+  'xyz'
 )
 ```
 
@@ -162,11 +162,11 @@ The `if` statement is simple yet versatile:
 #!/usr/bin/env bash
 
 if command-a; then
-	echo "command-a succeeded"
+  echo "command-a succeeded"
 elif command-b; then
-	echo "command-a failed but command-b succeeded as a fallback."
+  echo "command-a failed but command-b succeeded as a fallback."
 else
-	echo "Neither command-a nor command-b worked."
+  echo "Neither command-a nor command-b worked."
 fi
 ```
 
@@ -183,19 +183,19 @@ While/until loops generally share the same structure, and are opposites—”whi
 
 ```bash
 while true; do
-	echo "This loop will spam this message until you kill it."
+  echo "This loop will spam this message until you kill it."
 done
 
 until false; do
-	echo "This loop will spam this message until you kill it."
+  echo "This loop will spam this message until you kill it."
 done
 
 while false; do
-	echo "The false command always fails so this message will never be printed."
+  echo "The false command always fails so this message will never be printed."
 done
 
 until true; do
-	echo "The true command never fails so this message will never be printed."
+  echo "The true command never fails so this message will never be printed."
 done
 ```
 
@@ -220,6 +220,7 @@ See below for examples of both:
   ```
 
 - C-style loop:
+
   ```bash
   # Defines variable i as 0, and if i is less than the amount of items in the array, add 1 to i.
   for ((i=0; i<"${example_array[@]}"; i++)); do
@@ -240,8 +241,8 @@ Unlike Python, statements can mix and match delimiters—it’s better to see fo
 if # Newline delimiter
 command-a # No, indentation won't affect interpretation.
 then # Another newline delimiter
-	# "Actually nevermind I wanna indent here"
-	command-b; elif command-c; then command-d; # "Too many newlines, let's use semi-colons instead."
+  # "Actually nevermind I wanna indent here"
+  command-b; elif command-c; then command-d; # "Too many newlines, let's use semi-colons instead."
 fi
 ```
 
@@ -259,16 +260,16 @@ can be used to manipulate an arbitrary group of commands as if they were 1 proce
 >
 > ```bash
 > {
-> 	# Print "Hello!"
-> 	# The ">&2" redirects the "Hello!" to fd2/stderr, which will make it hidden due to the directive attached to the command group.
-> 	echo "Hello!" >&2
+>   # Print "Hello!"
+>   # The ">&2" redirects the "Hello!" to fd2/stderr, which will make it hidden due to the directive attached to the command group.
+>   echo "Hello!" >&2
 >
-> 	# Gives the user a prompt and assigns it to a variable.
-> 	# Note: the read command actually prints its provided prompt to fd2/stderr so 2>&1 is present to revert that
-> 	read -r -p 'How are you?: ' answer_variable 2>&1
+>   # Gives the user a prompt and assigns it to a variable.
+>   # Note: the read command actually prints its provided prompt to fd2/stderr so 2>&1 is present to revert that
+>   read -r -p 'How are you?: ' answer_variable 2>&1
 >
-> 	# This is a dummy, non-existent command and will print an error.
-> 	unknown_command
+>   # This is a dummy, non-existent command and will print an error.
+>   unknown_command
 > } 2>/dev/null # This discards data coming from fd2/stderr.
 > ```
 
@@ -295,12 +296,12 @@ foo=bar
 ( echo "${foo}" )
 
 (
-	# Re-assigned variable "foo" to "hello" inside of sub-shell.
-	foo="hello"
+  # Re-assigned variable "foo" to "hello" inside of sub-shell.
+  foo="hello"
 
-	# Scope: Sub-shell
-	# Prints "hello"
-	echo "${foo}"
+  # Scope: Sub-shell
+  # Prints "hello"
+  echo "${foo}"
 )
 
 # Scope: Top
@@ -342,7 +343,7 @@ mkfifo '/tmp/named_pipe'
 
 # Start reading incoming data (backgrounded via the ampersand, see the below section.)
 while read -r line; do
-	echo "Received line: ${line}"
+  echo "Received line: ${line}"
 done <'/tmp/named_pipe' &
 
 # Send data
@@ -375,7 +376,7 @@ The opening angle bracket `<` feeds data into the command to the left from the f
 
 ```bash
 while read -r line; do
-	echo "Line received: ${line}"
+  echo "Line received: ${line}"
 done <'data.txt'
 ```
 
