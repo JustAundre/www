@@ -47,7 +47,7 @@ Employees should almost always log in to the **RDP server** (`64.5.53.50`). The 
 
 1. In the **Computer** box, type the server IP (for most employees, `64.5.53.50`) & click **Connect**.
 
-![Remote Desktop Connection window with the Computer box filled in](/static/media/Opening%20RDP.webp)
+![Remote Desktop Connection window with the Computer box filled in](/static/media/img-1.webp)
 
 1. A window titled **Enter your credentials** appears.
 
@@ -67,7 +67,7 @@ Employees should almost always log in to the **RDP server** (`64.5.53.50`). The 
 
 1. In the bar at the top of the window, make sure the drop-down on the left says **RDP**. Type the server IP (for most employees, `64.5.53.50`) & press [ENTER].
 
-![Filling out credentials in Remmina](/static/media/image.webp)
+![Filling out credentials in Remmina](/static/media/img-2.webp)
 
 1. When asked, fill in:
 
@@ -99,7 +99,7 @@ CEOs, Warehouse Managers & IT Administrators get the `S:\` drive automatically w
 
 If you do not see the **S:** drive, log out & log back in. If it is still missing, contact your IT Administrator.
 
-![Windows with File Explorer open, showing the S drive](/static/media/drive.webp)
+![Windows with File Explorer open, showing the S drive](/static/media/img-3.webp)
 
 ### Boss's Log (Warehouse Managers)
 
@@ -109,7 +109,7 @@ Boss's Log is a web page that the system updates automatically. It lists product
 1. Open the **BossesLogs** folder. [VERIFY: confirm the exact folder name & file name of the log]
 1. Double-click the log file to open it in your web browser.
 
-![Windows with File Explorer open, showing the Bosses Log file](/static/media/image-3.webp)
+![Windows with File Explorer open, showing the Bosses Log file](/static/media/img-4.webp)
 
 ### The Database in SSMS (Warehouse Managers & IT Administrators)
 
@@ -122,7 +122,7 @@ Boss's Log is a web page that the system updates automatically. It lists product
 1. On the left, expand **Databases**, then **WebStore**, then **Tables**.
 1. To view or edit records, right-click a table (for example `dbo.Products`) & choose **Select Top 1000 Rows** or **Edit Top 200 Rows**.
 
-![SSMS Connect to Server window](/static/media/Connecting%20to%20SQL.webp)
+![SSMS Connect to Server window](/static/media/img-5.webp)
 
 ## Web Store Guide
 
@@ -147,8 +147,8 @@ After you sign in, "_Sign Up_" & "_Sign In_" are substituted by:
 - Orders
 - Sign Out
 
-![Image of not being signed into our Webstore](/static/media/image-1.webp)
-![Image of header after signing in](/static/media/image-2.webp)
+![Image of not being signed into our Webstore](/static/media/img-6.webp)
+![Image of header after signing in](/static/media/img-7.webp)
 
 ### Creating an Account (new customers)
 

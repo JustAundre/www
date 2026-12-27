@@ -8,7 +8,7 @@
 >
 > This document did not reflect that and needs to be updated.
 
-![Team Logo](/static/media/Team%20Logo.webp)
+![Team Logo](/static/media/img-8.webp)
 
 ## Glossary
 
@@ -24,7 +24,7 @@ OPNSense acts as the perimeter firewall between the ISEAGE competition network &
 
 All scenario servers reside on the LAN segment `192.168.1.0/24` behind OPNSense `64.5.53.1`/`192.168.1.1`.
 
-![Network Diagram](/static/media/Network%20Diagram.webp)
+![Network Diagram](/static/media/img-39.webp)
 
 ### Inter-server Interactions
 
@@ -123,4 +123,4 @@ Then, we confirmed MS SQL database and SMB share connectivity via PowerShell con
 
 To further test MS SQL’s connectivity, we went to check what products could be purchased to a resounding success upon seeing 0 errors or hang.
 
-![Image of Team 5’s WWW product page successfully loading.](/static/media/Product%20Page.webp)
+![Image of Team 5’s WWW product page successfully loading.](/static/media/img-40.webp)

@@ -4,7 +4,7 @@ Team 5 — Johnlee's Strongest Soldiers
 
 2026 December 5th, Noon.
 
-![Team Logo](/static/media/Team%20Logo.webp)
+![Team Logo](/static/media/img-8.webp)
 
 ## Firewall Logs
 
@@ -30,11 +30,11 @@ Red Team continues their noise on our network, probing for services on our addre
   - [ ] Concerning
   - [ ] Intense
 
-![image-20261205093424564](/static/media/image-20261205093424564.webp)
-![image-20261205085043844](/static/media/image-20261205085043844.webp)
-![image-20261205090206911](/static/media/image-20261205090206911.webp)
-![image-20261205090654835](/static/media/image-20261205090654835.webp)
-![image-20261205111047983](/static/media/image-20261205111047983.webp)
+![image-20261205093424564](/static/media/img-9.webp)
+![image-20261205085043844](/static/media/img-10.webp)
+![image-20261205090206911](/static/media/img-11.webp)
+![image-20261205090654835](/static/media/img-12.webp)
+![image-20261205111047983](/static/media/img-14.webp)
 
 Red Team likely has setup automation to spray our services with the intention of enumerating openings and generating noise in our logs.
 This can easily be filtered out using some basic filters, however.
@@ -60,7 +60,7 @@ This can easily be filtered out using some basic filters, however.
   - [ ] Intense
   - [ ] Concerning
 
-![Image](/static/media/cdc-login-1.webp)
+![Image](/static/media/img-15.webp)
 
 This user which previously used to exist on the AD, was removed a week or two ago. Our hypothesis is that this was most likely Red Team because of how they used a piece of information that is:
 
@@ -72,32 +72,32 @@ The user in question (`cdc`) was neither a standard Windows user, made by/for us
 ## Normal Traffic & Activity
 
 1. A majority of the traffic is not very noteworthy—it’s mostly employees signing in to do work as normal plus service uptime checks.
-   ![Image](/static/media/admin-signin.webp)
-   ![image-20261205112959311](/static/media/image-20261205112959311.webp)
+   ![Image](/static/media/img-16.webp)
+   ![image-20261205112959311](/static/media/img-17.webp)
 
 1. A majority of the process creation logs over on DB are just from the continual execution of an authorized, recurring Python task.
-   ![Image](/static/media/proc-create.webp)
+   ![Image](/static/media/img-18.webp)
 
 1. While initially concerning to see something like a system/high-privileged local account signing on frequently (aka the below image), the below is just Windows running background tasks—you could see hundreds of these in a day and should warrant 0 concern.
-   ![Image](/static/media/bg-procs.webp)
+   ![Image](/static/media/img-19.webp)
 
 1. There’s also an abundance of these types of events being logged:
-   ![image-20261205112713759](/static/media/image-20261205112713759.webp)
+   ![image-20261205112713759](/static/media/img-20.webp)
    These are just events from Windows’ window manager; also completely insignificant noise from the system.
 
 1. `dbUser` just doing what it’s meant to do, nothing new. Even if it was compromised, it wouldn’t be able to do anything useful.
-   ![image-20261205114940814](/static/media/dbUser-normal.webp)
+   ![image-20261205114940814](/static/media/img-21.webp)
    The image shows the dbUser just signing in, and it doing this frequently. This is expected behavior as the storefront queries the database when a user views products.
 
 1. We noticed a large amount of these events on `FILES`:
-   ![Image](/static/media/svchost-normal.webp)
+   ![Image](/static/media/img-22.webp)
    It became clear after looking into it that it was just more average system noise being generated—just the system elevating itself as needed for “common chores”, so to speak.
 
 ## Lack of Onboard Activity
 
 The image below shows Windows Event Viewer logs for one of the servers—this server in particular lacks any activity, nevermind attacker activity. Large pools of inactivity span from a few minutes to a dozen or two.
 
-![Image](/static/media/time-gaps-1.webp)
+![Image](/static/media/img-23.webp)
 
 ## Verification
 
