@@ -23,7 +23,7 @@ ul {
 	flex-wrap: nowrap;
 	width: 100%;
 	list-style: none;
-	> button {
+	> li > button {
 		text-wrap: nowrap;
 		width: 10ch;
 		min-width: fit-content;
