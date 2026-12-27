@@ -12,37 +12,44 @@ document.addEventListener("DOMContentLoaded", () => {
 		marked.use(window.markedGfmHeadingId.gfmHeadingId());
 		marked.use(window.markedAlert.default ? window.markedAlert.default() : window.markedAlert());
 	}
+	//
+	// Give functionality to back button if present
+	const backButton = $(`[aria-label="Return to previous page"]`);
+	if (backButton) backButton.addEventListener("click", () => history.back());
 });
 //
 // Initialize filter for HTML sanitization
-const sanitizer = new Sanitizer();
-//
-// Identify key items
-const root = document.documentElement,
-	config = JSON.parse(localStorage.getItem("config"));
+const sanitizer = typeof Sanitizer === "function" ? new Sanitizer() : undefined;
 
 //
-// Global Helpers
+// Global Shorthands
 //
-const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const $ = (q) => document.querySelector(q);
-const $$ = (q) => document.querySelectorAll(q);
+const root = document.documentElement,
+	config = JSON.parse(localStorage.getItem("config")) ?? {},
+	delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+	$ = (q) => document.querySelector(q),
+	$$ = (q) => document.querySelectorAll(q);
 
 //
 // Load User Configurations
 //
-if (config) {
-	root.setAttribute("data-theme", config.theme);
-	root.setAttribute("data-motion", config.motion);
-} else {
-	if (window.matchMedia("(prefers-color-scheme: light)").matches) {
-		root.setAttribute("data-theme", "light");
-	} else {
-		root.setAttribute("data-theme", "dark");
-	}
-	if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-		root.setAttribute("data-motion", "true");
-	} else {
-		root.setAttribute("data-motion", "false");
-	}
+const prefersLight = window.matchMedia("(prefers-color-scheme: light)"),
+	prefersStill = window.matchMedia("(prefers-reduced-motion: reduce)");
+function applyConfig() {
+	const scheme = config["color-scheme"],
+		motion = config["transitions-and-motion"];
+	//
+	// Anything other than an explicit choice follows the system
+	const light = scheme === "Light" || (scheme !== "Dark" && prefersLight.matches),
+		moving = motion === "On" || (motion !== "Off" && !prefersStill.matches);
+	root.setAttribute("data-theme", light ? "light" : "dark");
+	root.setAttribute("data-motion", String(moving));
+	root.style.setProperty("--saturation", config.saturation ?? 1);
 }
+function commitConfig() {
+	localStorage.setItem("config", JSON.stringify(config));
+	applyConfig();
+}
+applyConfig();
+prefersLight.addEventListener("change", applyConfig);
+prefersStill.addEventListener("change", applyConfig);
