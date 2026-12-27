@@ -61,7 +61,7 @@ Employees should almost always log in to the **RDP server** (`64.5.53.50`). The 
 
 ### Remote Desktop from Linux (Remmina)
 
-1. If Remmina is not installed, install it by following the official instructions [here](https://remmina.org/how-to-install-remmina/#flatpak).
+1. If Remmina is not installed, install it by following the [official instructions](https://remmina.org/how-to-install-remmina/#flatpak).
 
 1. Press the [Super] key, type `Remmina`, & click it.
 
