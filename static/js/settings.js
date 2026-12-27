@@ -39,8 +39,8 @@ function buildSetting(setting) {
 	const row = document.createElement("div"),
 		label = document.createElement("label"),
 		hint = document.createElement("p"),
-		icon = document.createElement("i");
-	control = controls[type](setting, config[name]);
+		icon = document.createElement("i"),
+		control = controls[type](setting, config[name]);
 	row.className = "setting";
 	control.id = label.htmlFor = name;
 	label.textContent = " " + toLabel(name);
