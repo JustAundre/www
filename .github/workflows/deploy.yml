@@ -1,61 +1,61 @@
 name: Build and Deploy
 
 on:
-  push:
-    branches: [main]
-  workflow_run:
-    workflows: ["Bump Submodules"]
-    types: [completed]
-  workflow_dispatch:
+    push:
+        branches: [main]
+    workflow_run:
+        workflows: ["Bump Submodules"]
+        types: [completed]
+    workflow_dispatch:
 
 permissions:
-  contents: write
+    contents: write
 
 concurrency:
-  group: deploy
-  cancel-in-progress: true
+    group: deploy
+    cancel-in-progress: true
 
 jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          submodules: recursive
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - uses: actions/setup-go@v5
-        with:
-          go-version: "1.22"
+    deploy:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  ref: main
+                  submodules: recursive
+            - uses: actions/setup-python@v5
+              with:
+                  python-version: "3.11"
+            - uses: actions/setup-go@v5
+              with:
+                  go-version: "1.22"
 
-      - name: Install dependencies
-        run: |
-          pip install requests &
-          go install github.com/tdewolff/minify/v2/cmd/minify@v2.25.0 &
-          wait
+            - name: Install dependencies
+              run: |
+                  pip install requests &
+                  go install github.com/tdewolff/minify/v2/cmd/minify@v2.25.0 &
+                  wait
 
-      - name: Configure Git
-        run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            - name: Configure Git
+              run: |
+                  git config user.name 'github-actions[bot]'
+                  git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
-      - name: Generate indexes and cards
-        run: |
-          ./.github/workflows/index-gen.sh docs/projects docs/indexes '  ' &
-          ./.github/workflows/aggregation/projects.py &
-          ./.github/workflows/aggregation/guides.py &
-          wait
+            - name: Generate indexes and cards
+              run: |
+                  ./.github/workflows/index-gen.sh docs/projects docs/indexes '  ' &
+                  ./.github/workflows/aggregation/projects.py &
+                  ./.github/workflows/aggregation/guides.py &
+                  wait
 
-      - name: Minify
-        run: |
-          minify -r -o ./ ./
+            - name: Minify
+              run: |
+                  minify -r -o ./ ./
 
-      - name: Publish to min
-        run: |
-          git checkout --orphan min
-          git add -A
-          git fetch --depth=1 origin min && git diff --cached --quiet FETCH_HEAD && exit 0
-          git commit -m "chore: build from ${GITHUB_SHA::7}"
-          git push --force origin min
+            - name: Publish to min
+              run: |
+                  git checkout --orphan min
+                  git add -A
+                  git fetch --depth=1 origin min && git diff --cached --quiet FETCH_HEAD && exit 0
+                  git commit -m "build: build from ${GITHUB_SHA::7}"
+                  git push --force origin min
