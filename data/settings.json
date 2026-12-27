@@ -2,6 +2,7 @@
 	"appearance": [
 		{
 			"name": "color-scheme",
+			"iconId": "sun-moon",
 			"type": "dropdown",
 			"options": ["System", "Light", "Dark"],
 			"description": "Flippity floppity, it's a light switch!"
@@ -10,15 +11,17 @@
 	"accessibility": [
 		{
 			"name": "transitions-and-motion",
+			"iconId": "circle-bounce",
 			"type": "dropdown",
 			"options": ["System", "On", "Off"],
 			"description": "\"You spin me right 'round, baby, right 'round\""
 		},
 		{
 			"name": "saturation",
+			"iconId": "paintbrush-vertical",
 			"type": "slider",
 			"bounds": {"steps": 20, "min": 0, "max": 2},
-			"description": "If the colors a bit too much (or not enough), you can tone it down here."
+			"description": "If the colors are a bit much (or not enough), you can tone it down here."
 		}
 	]
 }
