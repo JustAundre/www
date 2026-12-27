@@ -284,11 +284,7 @@ pre tt {
 
 .markdown-alert {
 	margin-bottom: 1rem;
-	background: linear-gradient(
-		to right,
-		color-mix(var(--accent) 5%, transparent),
-		transparent
-	);
+	background: linear-gradient(to right, color-mix(var(--accent) 5%, transparent), transparent);
 	border-radius: 0.5em;
 	border-left: 0.25em solid var(--accent);
 	padding: 0.5rem 1rem;

@@ -13,6 +13,7 @@
 	"singleQuote": false,
 	"trailingComma": "all",
 	"useTabs": true,
+	"tabWidth": 2,
 	"vueIndentScriptAndStyle": true,
-	"printWidth": 80
+	"printWidth": 120
 }

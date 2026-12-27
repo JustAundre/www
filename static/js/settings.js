@@ -1,4 +1,4 @@
-let toggleTheme, toggleMotion, toggleDyslexic;
+let toggleTheme, toggleMotion;
 
 function commitConfig() {
 	const theme = toggleTheme.checked ? "light" : "dark",

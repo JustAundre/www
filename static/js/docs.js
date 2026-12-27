@@ -2,16 +2,12 @@
 // Configuration
 //
 // Sanitization
-sanitizer.allowAttribute("class");
-sanitizer.allowAttribute("data-language");
-sanitizer.allowAttribute("id");
-sanitizer.allowAttribute("src");
 sanitizer.allowElement("img");
 //
 // Locate key elements
-const blog = document.querySelector("#blog-tab"),
-	index = document.querySelector("#index-tab"),
-	switchTabs = document.querySelector(`[aria-label="Switch Tabs"]`);
+const blog = $("#blog-tab"),
+	index = $("#index-tab"),
+	switchTabs = $(`[aria-label="Switch Tabs"]`);
 
 //
 // Functions
@@ -32,42 +28,26 @@ async function statusChk(url) {
 //
 // Force the browser to rerender an element
 function rerender(element) {
-	if (element.hasAttribute("hidden")) {
-		element.removeAttribute("hidden");
-	} else {
-		element.setAttribute("hidden", "");
-	}
+	element.hidden = !element.hidden;
 	void element.offsetHeight;
-	if (element.hasAttribute("hidden")) {
-		element.removeAttribute("hidden");
-	} else {
-		element.setAttribute("hidden", "");
-	}
+	element.hidden = !element.hidden;
 }
 //
 // Add functionality for the index toggle button
 switchTabs.addEventListener("click", () => {
-	if (blog.hasAttribute("hidden")) {
-		index.setAttribute("hidden", "");
-		blog.removeAttribute("hidden");
-	} else {
-		blog.setAttribute("hidden", "");
-		index.removeAttribute("hidden");
-	}
+	blog.hidden = !blog.hidden;
+	index.hidden = !blog.hidden;
 });
 
 //
 // Rendering
 //
-const query =
-		new URLSearchParams(window.location.search).get("q") || "status/400.md",
+const query = new URLSearchParams(window.location.search).get("q") || "status/400.md",
 	querySplit = query.split("/");
 (async function () {
 	// Fetch & render document
 	try {
-		const contentURL = (
-				await statusChk(`${window.location.origin}/docs/${query}`)
-			).url,
+		const contentURL = (await statusChk(`${window.location.origin}/docs/${query}`)).url,
 			contentResponse = await fetch(contentURL),
 			contentMD = await contentResponse.text();
 		blog.setHTML(marked.parse(contentMD), {sanitizer});
@@ -77,14 +57,11 @@ const query =
 	//
 	// Fetch & render index
 	try {
-		const indexURL =
-			querySplit[0] === "projects"
-				? `${window.location.origin}/docs/indexes/${querySplit[1]}.md`
-				: null;
+		const indexURL = querySplit[0] === "projects" ? `${window.location.origin}/docs/indexes/${querySplit[1]}.md` : null;
 		if (indexURL && (await statusChk(indexURL)).ok) {
 			indexResponse = await fetch(indexURL);
 			indexContent = await indexResponse.text();
-			index.setHTML(marked.parse(indexContent), {sanitizer});
+			index.setHTML(marked.parse(Document.parseHTML(indexContent, {sanitizer})));
 			switchTabs.removeAttribute("disabled");
 		}
 	} catch (error) {
@@ -93,21 +70,20 @@ const query =
 	//
 	// Create table of contents
 	try {
+		const $ = (q) => blog.querySelector(q),
+			$$ = (q) => blog.querySelectorAll(q);
 		tocHeader = document.createElement("h2");
 		tocHeader.textContent = "Table of Contents";
-		if (blog.querySelector("h1 ~ h2")) {
-			blog.querySelector("h1 ~ h2").before(tocHeader);
-		} else if (blog.querySelector(":last-child")) {
-			blog.querySelector("& > :last-child").after(tocHeader);
+		if ($("h1 ~ h2")) {
+			$("h1 ~ h2").before(tocHeader);
+		} else if ($(":last-child")) {
+			$("& > :last-child").after(tocHeader);
 		} else {
-			throw new Error("Cannot create a table of contents with no elements!");
+			throw Error("Cannot create a table of contents with no elements!");
 		}
 		let tocMD = "";
-		for (element of blog.querySelectorAll("h1, h2, h3, h4, h5, h6")) {
-			tocMD +=
-				`${"  ".repeat(element.tagName.charAt(1))}` +
-				" - " +
-				`[${element.textContent}](#${element.id})\n`;
+		for (element of $$("h1, h2, h3, h4, h5, h6")) {
+			tocMD += `${"  ".repeat(element.tagName.charAt(1))}` + " - " + `[${element.textContent}](#${element.id})\n`;
 		}
 		tocHTML = Document.parseHTML(marked.parse(tocMD), {sanitizer});
 		tocHeader.after(...tocHTML.body.childNodes);
@@ -116,7 +92,5 @@ const query =
 	}
 	hljs.highlightAll(blog);
 	hljs.highlightAll(index);
-	for (const alert of document.querySelectorAll(".markdown-alert")) {
-		alert.classList.add("divergent-accent");
-	}
+	for (const alert of $$(".markdown-alert")) alert.classList.add("divergent-accent");
 })();

@@ -23,6 +23,7 @@ Team 5 — Johnlee's Strongest Soldiers
   - [ ] RDP
 
 - Volume of attack(s):
+
   - [*] Minimal
   - [ ] Moderate
   - [ ] Concerning

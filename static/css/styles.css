@@ -46,8 +46,7 @@ html {
 :root {
 	--font-stack-base: "Source Serif 4 Variable", Times, Roboto, sans-serif;
 	--font-stack-mono:
-		"Cascadia Code Variable", ui-monospace, SFMono-Regular, SF Mono, Menlo,
-		Consolas, Liberation Mono, monospace;
+		"Cascadia Code Variable", ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
 }
 
 body {
