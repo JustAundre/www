@@ -43,7 +43,7 @@ tldr bc
 
 ## Structuring A Command
 
-For a command, you’ll have the command (*duh*) and then the arguments you pass to it.
+For a command, you’ll have the command (_duh_) and then the arguments you pass to it.
 
 Of course, there’s regular text arguments (see figure 1 below) but there’s also short-form opts and long-form opts (figures 2/3 respectively).
 
@@ -60,7 +60,7 @@ echo -n "Hello!"
 echo --BashEchoHasNoLongformOpt "Hi!"
 ```
 
-You also don’t ***have*** to quote regular arguments, but you should get used to it because they’re there for handling variables safely to prevent [command injection](https://owasp.org/www-community/attacks/Command_Injection).
+You also don’t _**have**_ to quote regular arguments, but you should get used to it because they’re there for handling variables safely to prevent [command injection](https://owasp.org/www-community/attacks/Command_Injection).
 
 Also, check this out—you can combine short-form options:
 
@@ -75,10 +75,10 @@ read -rp "A clean combination of -r and -p for the read command!"
 ## The Shebang
 
 You can append the `.sh` or `.bash` extension to the end of your script,
-but that's for *you* to use to identify,
+but that's for _you_ to use to identify,
 not for the system to use the correct interpreter.
 
-That honor goes to the *shebang* ,
+That honor goes to the _shebang_ ,
 a line which is unconditionally placed at the very 1st line,
 which states what interpreter is to be used when interpreting the file.
 
@@ -117,7 +117,7 @@ echo "${bar}" # Result: "Hello! This string is single quoted and will not be int
 
 ### Standard Arrays
 
-You define an array almost like a standard string but with the opening `(` and closing `)` parenthesis with the values of the array sandwhiched between, *preferably* quoted as the values need to be separated with some kind of whitespace.
+You define an array almost like a standard string but with the opening `(` and closing `)` parenthesis with the values of the array sandwhiched between, _preferably_ quoted as the values need to be separated with some kind of whitespace.
 
 ```bash
 example_array=(
@@ -137,10 +137,10 @@ example_array=(test abc 123 xyz)
 
 Oh yeah, this is also a good time to mention:
 
-- `${example_array}`	resolves to only the first item in the array
-- `${example_array[@]}`	resolves to all items in the array, as an array
-- `${example_array[*]}`	resolves to all the items in the array, as a concacenated string
-- `${example_array[0]}`	resolves to the first item in the array (yes, arrays in Bash are 0-indexed)
+- `${example_array}` resolves to only the first item in the array
+- `${example_array[@]}` resolves to all items in the array, as an array
+- `${example_array[*]}` resolves to all the items in the array, as a concacenated string
+- `${example_array[0]}` resolves to the first item in the array (yes, arrays in Bash are 0-indexed)
 - `${example_array[((1 + 3))]}` resolves to `${example_array[4]}`; so yes, you can do math inside those square brackets `[]` that define the index of the array to target.
 
 You don't HAVE to quote your strings, but please do because it keeps it looking consistent and reduces risk of a string being interpreted.
@@ -206,6 +206,7 @@ done
 See below for examples of both:
 
 - Normal for loop:
+
   ```bash
   # Loops over each item in an array as expected
   for item in "${example_array[@]}"; do
@@ -224,6 +225,7 @@ See below for examples of both:
   for ((i=0; i<"${example_array[@]}"; i++)); do
     echo "Item number ${i}: ${example_array["${i}"]}"
   done
+  ```
 
 ### Case Statements
 
@@ -278,8 +280,8 @@ Similar command groups but with the distinction that everything inside it runs u
 A "sub-shell" is ephemeral and will disappear when it finishes.
 As a result, the following effects can be observed, but note that this is not an exhaustive list:
 
-- Changes in variables (*including creation and deletion*) will not trickle up to the parent shell.
-- Changes in variables (*including creation and deletion*) in the parent will not trickle down to the sub-shell after the sub-shell has already been made.
+- Changes in variables (_including creation and deletion_) will not trickle up to the parent shell.
+- Changes in variables (_including creation and deletion_) in the parent will not trickle down to the sub-shell after the sub-shell has already been made.
 
 Here's an example:
 
@@ -330,9 +332,9 @@ grep "xyz" '/etc/hosts' | tee './results.txt'
 
 ### Named Pipes
 
-Persistent inter-process communication, generally between a [daemon](https://en.wikipedia.org/wiki/Daemon_(computing)) and an ephemeral process(es).
+Persistent inter-process communication, generally between a [daemon](<https://en.wikipedia.org/wiki/Daemon_(computing)>) and an ephemeral process(es).
 
-Usually made by the `mkfifo`[^First in, first out](https://en.wikipedia.org/wiki/FIFO_(computing_and_electronics)) command, can live beyond the lifespan of an arbitrary process—any program can put data into it, and any program can read from it, but ***both must happen simultaneously*** because the data is not stored unlike a normal file.
+Usually made by the `mkfifo`[^First in, first out](<https://en.wikipedia.org/wiki/FIFO_(computing_and_electronics)>) command, can live beyond the lifespan of an arbitrary process—any program can put data into it, and any program can read from it, but _**both must happen simultaneously**_ because the data is not stored unlike a normal file.
 
 ```bash
 # Make a named pipe
@@ -358,7 +360,7 @@ The Ampersand `&` backgrounds a process when appended to the end of a command li
 
 ### Disowning A Process
 
-Ditto, but append " `disown` " after the ampersand `&` to background and *disown* the process.
+Ditto, but append " `disown` " after the ampersand `&` to background and _disown_ the process.
 
 ```bash
 # This variation will still continue after you close your terminal.
@@ -370,6 +372,7 @@ Disowning a process means the parent process (in this scenario, your terminal) c
 ### Input Redirection
 
 The opening angle bracket `<` feeds data into the command to the left from the file path on the right as seen below:
+
 ```bash
 while read -r line; do
 	echo "Line recieved: ${line}"

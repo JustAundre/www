@@ -13,16 +13,12 @@ const blog = document.querySelector("#blog-tab"),
 	index = document.querySelector("#index-tab"),
 	switchTabs = document.querySelector(`[aria-label="Switch Tabs"]`);
 
-
-
-
-
 //
 // Functions
 //
 // URL validation function
 async function statusChk(url) {
-	const check = await fetch(url, { method: "HEAD" });
+	const check = await fetch(url, {method: "HEAD"});
 	if (!check.ok) {
 		url = `${window.location.origin}/docs/`;
 		if (check.status == 400) {
@@ -31,10 +27,7 @@ async function statusChk(url) {
 			url += `docs/status/404.md`;
 		}
 	}
-	return {
-		"url": url,
-		"ok": check.ok
-	};
+	return {url: url, ok: check.ok};
 }
 //
 // Force the browser to rerender an element
@@ -62,10 +55,6 @@ switchTabs.addEventListener("click", () => {
 		index.removeAttribute("hidden");
 	}
 });
-
-
-
-
 
 //
 // Rendering

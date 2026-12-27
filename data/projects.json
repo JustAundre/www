@@ -1,38 +1,8 @@
 [
-	{
-		"title": "This Website",
-		"owner": "JustAundre",
-		"repository": "www",
-		"accentHue": 235
-	},
-	{
-		"title": "Bash Library Functions",
-		"owner": "JustAundre",
-		"repository": "bash-lib",
-		"accentHue": 0
-	},
-	{
-		"title": "Linux Security Scripts",
-		"owner": "JustAundre",
-		"repository": "linsec",
-		"accentHue": 160
-	},
-	{
-		"title": "Firewall Transcriber",
-		"owner": "JustAundre",
-		"repository": "transwall",
-		"accentHue": 80
-	},
-	{
-		"title": "Password Generator",
-		"owner": "JustAundre",
-		"repository": "rng-passwd",
-		"accentHue": 200
-	},
-	{
-		"title": "Shellcam",
-		"owner": "JustAundre",
-		"repository": "shellcam",
-		"accentHue": 0
-	}
+	{"title": "This Website", "owner": "JustAundre", "repository": "www", "accentHue": 235},
+	{"title": "Bash Library Functions", "owner": "JustAundre", "repository": "bash-lib", "accentHue": 0},
+	{"title": "Linux Security Scripts", "owner": "JustAundre", "repository": "linsec", "accentHue": 160},
+	{"title": "Firewall Transcriber", "owner": "JustAundre", "repository": "transwall", "accentHue": 80},
+	{"title": "Password Generator", "owner": "JustAundre", "repository": "rng-passwd", "accentHue": 200},
+	{"title": "Shellcam", "owner": "JustAundre", "repository": "shellcam", "accentHue": 0}
 ]

@@ -7,7 +7,7 @@
 *::before,
 *::after {
 	box-sizing: border-box;
-	line-height: calc(1em + .5rem);
+	line-height: calc(1em + 0.5rem);
 }
 
 *:not(dialog) {

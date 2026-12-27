@@ -15,21 +15,21 @@ METADATA-->
 ## Conditioners
 
 - `|`, a vertical pipe. Conditions "OR".
-  - `a|b` translates to "*a OR b*".
+  - `a|b` translates to "_a OR b_".
   - The `|` symbol usually can be typed by simultaneously pressing `[SHIFT]` + `\`.
 
 ## Basic Selectors
 
 > [!IMPORTANT]
 >
-> You need to escape certain special characters that Regex usually interprets with *backslashes* `\` to interpret them literally (i.e. `\.` matches a literal period) such as parenthesis `()`, square brackets `[]`, curly brackets `{}`, the up caret `^`, a backslash `\`, etc.
+> You need to escape certain special characters that Regex usually interprets with _backslashes_ `\` to interpret them literally (i.e. `\.` matches a literal period) such as parenthesis `()`, square brackets `[]`, curly brackets `{}`, the up caret `^`, a backslash `\`, etc.
 
 > [!NOTE]
 >
 > Avoid using `[A-z]` as it it contains non-alphabetical characters between uppercase `Z` and lowercase `a`.
-> Also avoid using `[a-Z]` because lowercase characters come *after* uppercase characters in the ASCII table.
+> Also avoid using `[a-Z]` because lowercase characters come _after_ uppercase characters in the ASCII table.
 
-- `[` and `]` - Open and close a "*character set*": match a set of characters.
+- `[` and `]` - Open and close a "_character set_": match a set of characters.
   - `[x1@]` - Match a character that is x, 1 or @.
   - `[^x1@]` - Match any character that is NOT x, 1 or @.
   - `[a-z]` - Match any lowercase character a through z.
@@ -41,7 +41,7 @@ METADATA-->
   - Match all characters with the sole exception of a newline.
 
 - `\s` - A backslashed lowercase `S`.
-  - Match all *whitespace* characters. Capitalize to match all non-whitespace.
+  - Match all _whitespace_ characters. Capitalize to match all non-whitespace.
 
 - `\w` - A backslashed lowercase `W`, indifferent to `[a-zA-Z0-9_]`.
   - Match a character of the standard English alphabetic, a number or underscore `_`.
@@ -60,7 +60,7 @@ METADATA-->
 
 ## Quantifiers
 
-- `{n₁,n₂}` - `n₁` to `n₂` amounts of the preceding selector, where `n₁` and `n₂` are *non-negative integers*.
+- `{n₁,n₂}` - `n₁` to `n₂` amounts of the preceding selector, where `n₁` and `n₂` are _non-negative integers_.
   - `a{1,3}`: match lowercase A 1 to 3 times.
   - `abc{1,3}`: match lowercase C 1 to 3 times.
   - `(abc){1,3}`: match all-lowercase "abc" 1 to 3 times.

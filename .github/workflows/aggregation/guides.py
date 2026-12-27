@@ -27,7 +27,7 @@ for filename in os.listdir(dir):
 	with open(path, "r", encoding="utf-8") as file:
 		for line in file:
 			# Increment line count & strip trailing whitespace
-			lineCount+=1
+			lineCount += 1
 			line = line.rstrip()
 			#
 			# Check for title
@@ -60,13 +60,12 @@ for filename in os.listdir(dir):
 					formatWarn(path, lineCount)
 					continue
 				blog[keyValuePair[1]] = keyValuePair[2]
-	#
 	# Get change date
 	proc = subprocess.run(
 		["git", "log", "-n", "1", "--format=%at", "--", path],
 		capture_output=True,
 		text=True,
-		check=True
+		check=True,
 	)
 	lines = proc.stdout.strip().splitlines()
 	blog["modificationTimestamp"] = int(lines[0]) if lines else None
@@ -76,7 +75,7 @@ for filename in os.listdir(dir):
 		["git", "log", "--diff-filter=A", "--format=%at", "--", path],
 		capture_output=True,
 		text=True,
-		check=True
+		check=True,
 	)
 	lines = proc.stdout.strip().splitlines()
 	blog["creationTimestamp"] = int(lines[-1]) if lines else None

@@ -19,9 +19,10 @@ ul {
 	display: flex;
 	flex-direction: row;
 	overflow-x: auto;
-	padding: .5em 3em;
+	padding: 0.5em 3em;
 	flex-wrap: nowrap;
 	width: 100%;
+	list-style: none;
 	> button {
 		text-wrap: nowrap;
 		width: 10ch;
@@ -41,7 +42,7 @@ ul {
 	flex-direction: row;
 	flex-wrap: wrap;
 	overflow: auto;
-	margin: .5em 3em;
+	margin: 0.5em 3em;
 	padding: 1em;
 	gap: 2ch;
 	@media (max-height: 28ch) or (max-width: 52ch) {
@@ -63,17 +64,17 @@ ul {
 		[data-motion="true"] & {
 			@starting-style {
 				opacity: 0;
-				transform: translateY(50%);
+				transform: translateY(50%) scale(0.8);
 			}
 			transition-duration: 500ms;
 			transition-timing-function: ease-out;
-			transition-property: opacity transform;
+			transition-property: opacity, transform;
 			transition-delay: var(--data-interval);
 		}
 		@media (max-height: 28ch) or (max-width: 52ch) {
 			width: 100%;
 			min-height: 24ch;
-			padding: .5em;
+			padding: 0.5em;
 			margin: unset;
 			&:not(:first-of-type) {
 				border-top: unset;

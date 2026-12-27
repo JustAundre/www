@@ -3,11 +3,7 @@
 		{
 			"name": "color-scheme",
 			"type": "dropdown",
-			"options": [
-				"System",
-				"Light",
-				"Dark"
-			],
+			"options": ["System", "Light", "Dark"],
 			"description": "Flippity floppity, it's a light switch!"
 		}
 	],
@@ -15,21 +11,13 @@
 		{
 			"name": "transitions-and-motion",
 			"type": "dropdown",
-			"options": [
-				"System",
-				"On",
-				"Off"
-			],
+			"options": ["System", "On", "Off"],
 			"description": "\"You spin me right 'round, baby, right 'round\""
 		},
 		{
 			"name": "saturation",
 			"type": "slider",
-			"bounds": {
-				"steps": 20,
-				"min": 0,
-				"max": 2
-			},
+			"bounds": {"steps": 20, "min": 0, "max": 2},
 			"description": "If the colors a bit too much (or not enough), you can tone it down here."
 		}
 	]

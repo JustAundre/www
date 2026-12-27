@@ -8,10 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	//
 	// Configure Marked.js
 	if (typeof marked == "object") {
-		marked.setOptions({
-			gfm: true,
-			breaks: true
-		});
+		marked.setOptions({gfm: true, breaks: true});
 		marked.use(window.markedGfmHeadingId.gfmHeadingId());
 		marked.use(window.markedAlert.default ? window.markedAlert.default() : window.markedAlert());
 	}
@@ -24,20 +21,12 @@ const sanitizer = new Sanitizer();
 const root = document.documentElement,
 	config = JSON.parse(localStorage.getItem("config"));
 
-
-
-
-
 //
 // Global Helpers
 //
 function delay(ms) {
 	return new Promise((resolve) => setTimeout(resolve, ms));
 }
-
-
-
-
 
 //
 // Load User Configurations

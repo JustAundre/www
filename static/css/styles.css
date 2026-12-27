@@ -1,36 +1,36 @@
-@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/cascadia-code/index.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/source-serif-4@5.3.2/index.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource/waterfall@5.3.1/index.css');
-@import url('/static/css/reset.css');
+@import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/cascadia-code/index.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/source-serif-4@5.3.2/index.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/waterfall@5.3.1/index.css");
+@import url("/static/css/reset.css");
 
 @property --accent-hue {
-	syntax: '<number>';
+	syntax: "<number>";
 	initial-value: 0;
 	inherits: true;
 }
 
 /* html = default to dark theme if invalid value is found */
 html,
-[data-theme='dark'],
-[data-theme='dark'] .divergent-accent {
-	--accent: oklch(.95 .14 var(--accent-hue));
-	--bg-1: oklch(.1 .0125 var(--accent-hue));
-	--bg-2: oklch(.15 .0125 var(--accent-hue));
-	--bg-3: oklch(.3 .025 var(--accent-hue));
-	--text-1: oklch(.95 .0625 var(--accent-hue));
-	--text-2: oklch(.85 .0625 var(--accent-hue));
-	--text-3: oklch(.7 .0625 var(--accent-hue));
+[data-theme="dark"],
+[data-theme="dark"] .divergent-accent {
+	--accent: oklch(0.95 0.14 var(--accent-hue));
+	--bg-1: oklch(0.1 0.0125 var(--accent-hue));
+	--bg-2: oklch(0.15 0.0125 var(--accent-hue));
+	--bg-3: oklch(0.3 0.025 var(--accent-hue));
+	--text-1: oklch(0.95 0.0625 var(--accent-hue));
+	--text-2: oklch(0.85 0.0625 var(--accent-hue));
+	--text-3: oklch(0.7 0.0625 var(--accent-hue));
 }
 
-[data-theme='light'],
-[data-theme='light'] .divergent-accent {
-	--accent: oklch(.5 .1 var(--accent-hue));
-	--bg-1: oklch(.975 .0625 var(--accent-hue));
-	--bg-2: oklch(.925 .0625 var(--accent-hue));
-	--bg-3: oklch(.8 .0625 var(--accent-hue));
-	--text-1: oklch(.05 .0625 var(--accent-hue));
-	--text-2: oklch(.15 .0625 var(--accent-hue));
-	--text-3: oklch(.3 .0625 var(--accent-hue));
+[data-theme="light"],
+[data-theme="light"] .divergent-accent {
+	--accent: oklch(0.5 0.1 var(--accent-hue));
+	--bg-1: oklch(0.975 0.0625 var(--accent-hue));
+	--bg-2: oklch(0.925 0.0625 var(--accent-hue));
+	--bg-3: oklch(0.8 0.0625 var(--accent-hue));
+	--text-1: oklch(0.05 0.0625 var(--accent-hue));
+	--text-2: oklch(0.15 0.0625 var(--accent-hue));
+	--text-3: oklch(0.3 0.0625 var(--accent-hue));
 }
 
 html {
@@ -45,7 +45,8 @@ html {
 
 :root {
 	--font-stack-base: "Source Serif 4 Variable", Times, Roboto, sans-serif;
-	--font-stack-mono: "Cascadia Code Variable", ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
+	--font-stack-mono:
+		"Cascadia Code Variable", ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
 }
 
 body {
@@ -71,7 +72,7 @@ a {
 
 .subtext {
 	color: var(--text-2);
-	font-size: .9em;
+	font-size: 0.9em;
 }
 
 .rerender {
@@ -80,8 +81,8 @@ a {
 
 .divider {
 	display: inline-block;
-	height: .8em;
-	width: .1em;
+	height: 0.8em;
+	width: 0.1em;
 	border-radius: 9e9px;
 	background-color: var(--bg-3);
 	margin: auto 0;
@@ -102,7 +103,7 @@ a:has(> svg) {
 	border-radius: 9e9px;
 	border: 2px solid;
 	border-color: var(--bg-3);
-	padding: .25em .5em;
+	padding: 0.25em 0.5em;
 	text-decoration: none;
 	text-align: center;
 	[data-motion="true"] & {
@@ -110,14 +111,23 @@ a:has(> svg) {
 		transition-timing-function: linear;
 		transition-property: color, border-color, background-color;
 	}
-	&:hover,
-	&:focus {
-		cursor: pointer;
-		color: var(--accent);
+	&:not([disabled]) {
+		&:hover,
+		&:focus {
+			cursor: pointer;
+			color: var(--accent);
+		}
+		&:active {
+			border-color: var(--accent);
+			background-color: var(--bg-3);
+		}
+		&[aria-current] {
+			border-color: var(--accent);
+		}
 	}
-	&:active {
-		border-color: var(--accent);
-		background-color: var(--bg-3);
+	&[disabled] {
+		scale: 0.8;
+		opacity: 0.6;
 	}
 }
 
@@ -137,16 +147,16 @@ header {
 	display: flex;
 	flex-direction: row;
 	align-content: center;
-	padding: .25em 4em;
+	padding: 0.25em 4em;
 	font-size: 1.5em;
 	@media (max-width: 64ch) {
-		padding: .5em;
+		padding: 0.5em;
 	}
 	@media (max-height: 28ch) {
 		font-size: 1em;
-		padding: .25em;
+		padding: 0.25em;
 	}
-	gap: .5em;
+	gap: 0.5em;
 	> h1 {
 		display: flex;
 		align-items: center;
@@ -167,19 +177,21 @@ header {
 			}
 		}
 	}
-	>button,
-	>a:has(> svg) {
+	> button,
+	> a:has(> svg) {
 		aspect-ratio: 1/1;
 		padding: unset;
 		[data-motion="true"] & {
 			transition-property: font-size, color, border-color, background-color;
 		}
-		&:hover,
-		&:focus {
-			font-size: 110%;
-		}
-		&:active {
-			font-size: 90%;
+		&:not([disabled]) {
+			&:hover,
+			&:focus {
+				font-size: 110%;
+			}
+			&:active {
+				font-size: 90%;
+			}
 		}
 	}
 }

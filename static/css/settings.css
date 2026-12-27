@@ -17,7 +17,7 @@ body {
 		padding: 1rem;
 		@media (max-width: 64rch) {
 			grid-template-columns: 80% 100%;
-			padding: .25em;
+			padding: 0.25em;
 			overflow-x: auto;
 		}
 		> aside {

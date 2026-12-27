@@ -1,5 +1,5 @@
 @property --accent-hue {
-	syntax: '<number>';
+	syntax: "<number>";
 	initial-value: 90;
 	inherits: true;
 }
@@ -17,7 +17,7 @@ footer {
 	display: none;
 	opacity: 0;
 	translate: 0 128px;
-	padding: .5em;
+	padding: 0.5em;
 }
 
 main {
@@ -76,7 +76,7 @@ h3 {
 h1,
 h2,
 h3 {
-	margin-bottom: .5em;
+	margin-bottom: 0.5em;
 	text-align: center;
 }
 
@@ -86,12 +86,12 @@ h2:after {
 	border-bottom: 1px solid var(--text-1);
 	width: 100px;
 	height: 1px;
-	content: '';
+	content: "";
 }
 
-h1+h2,
-h2+h3 {
-	margin-top: .8em;
+h1 + h2,
+h2 + h3 {
+	margin-top: 0.8em;
 }
 
 p {
@@ -120,7 +120,7 @@ ul {
 
 blockquote {
 	border-left: 1px solid gray;
-	padding: .5rem calc(10rem/9) 0 1rem;
+	padding: 0.5rem calc(10rem / 9) 0 1rem;
 }
 
 blockquote,
@@ -157,7 +157,7 @@ table th,
 table td {
 	vertical-align: top;
 	border-top: 1px solid var(--text-1);
-	padding: .5rem;
+	padding: 0.5rem;
 	line-height: calc(4rem / 3);
 	max-width: 16rch;
 	@media (min-width: 72rch) {
@@ -173,17 +173,17 @@ table thead th {
 	vertical-align: bottom;
 }
 
-table caption+thead tr:first-child th,
-table caption+thead tr:first-child td,
-table colgroup+thead tr:first-child th,
-table colgroup+thead tr:first-child td,
+table caption + thead tr:first-child th,
+table caption + thead tr:first-child td,
+table colgroup + thead tr:first-child th,
+table colgroup + thead tr:first-child td,
 table thead:first-child tr:first-child th,
 table thead:first-child tr:first-child td {
 	text-align: start;
 	border-top: 0;
 }
 
-table tbody+tbody {
+table tbody + tbody {
 	border-top: 2px solid #333;
 }
 
@@ -208,7 +208,7 @@ table tbody+tbody {
 	display: inline-block;
 	vertical-align: text-bottom;
 	fill: currentColor;
-	margin-right: .5rem;
+	margin-right: 0.5rem;
 	overflow: visible;
 }
 
@@ -217,7 +217,7 @@ code,
 tt {
 	margin: 0;
 	border-radius: 6px;
-	padding: .2em .4em;
+	padding: 0.2em 0.4em;
 	font-size: 90%;
 	font-family: var(--font-stack-mono);
 	white-space: break-spaces;
@@ -233,7 +233,7 @@ input[type="checkbox"] {
 	-webkit-appearance: none;
 	width: 1em;
 	height: 1em;
-	border-radius: .25em;
+	border-radius: 0.25em;
 	outline: none;
 	display: inline-grid;
 	place-content: center;
@@ -265,7 +265,7 @@ pre {
 
 pre,
 code {
-	border: var(--bg-3) solid 1px;
+	border: var(--bg-3) dashed 2px;
 	background-color: var(--bg-2);
 	white-space: pre-wrap;
 	word-break: normal;
@@ -286,14 +286,14 @@ pre tt {
 .markdown-alert {
 	margin-bottom: 1rem;
 	background: linear-gradient(to right, color-mix(var(--accent) 5%, transparent), transparent);
-	border-radius: .5em;
-	border-left: .25em solid var(--accent);
-	padding: .5rem 1rem;
+	border-radius: 0.5em;
+	border-left: 0.25em solid var(--accent);
+	padding: 0.5rem 1rem;
 	color: inherit;
-	>:first-child {
+	> :first-child {
 		margin-top: 0;
 	}
-	>:last-child {
+	> :last-child {
 		margin-bottom: 0;
 	}
 	.markdown-alert-title {
@@ -329,21 +329,21 @@ footer {
 
 /* highlight.js */
 .hljs {
-	color: rgb(160, 173, 206)
+	color: rgb(160, 173, 206);
 }
 
 .hljs-comment {
-	color: rgb(145, 163, 163)
+	color: rgb(145, 163, 163);
 }
 
 .hljs-punctuation,
 .hljs-tag {
-	color: rgb(72, 72, 72)
+	color: rgb(72, 72, 72);
 }
 
 .hljs-tag .hljs-attr,
 .hljs-tag .hljs-name {
-	color: rgb(50, 0, 60)
+	color: rgb(50, 0, 60);
 }
 
 .hljs-attribute,
@@ -352,7 +352,7 @@ footer {
 .hljs-meta .hljs-keyword,
 .hljs-name,
 .hljs-selector-tag {
-	font-weight: 700
+	font-weight: 700;
 }
 
 .hljs-deletion,
@@ -363,13 +363,13 @@ footer {
 .hljs-string,
 .hljs-template-tag,
 .hljs-type {
-	color: rgb(0, 199, 0)
+	color: rgb(0, 199, 0);
 }
 
 .hljs-section,
 .hljs-title {
 	color: rgb(136, 0, 0);
-	font-weight: 700
+	font-weight: 700;
 }
 
 .hljs-link,
@@ -380,32 +380,32 @@ footer {
 .hljs-symbol,
 .hljs-template-variable,
 .hljs-variable {
-	color: rgb(255, 60, 60)
+	color: rgb(255, 60, 60);
 }
 
 .hljs-literal {
-	color: rgb(102, 153, 85)
+	color: rgb(102, 153, 85);
 }
 
 .hljs-addition,
 .hljs-built_in,
 .hljs-bullet,
 .hljs-code {
-	color: rgb(161, 255, 67)
+	color: rgb(161, 255, 67);
 }
 
 .hljs-meta {
-	color: rgb(31, 113, 153)
+	color: rgb(31, 113, 153);
 }
 
 .hljs-meta .hljs-string {
-	color: rgb(51, 136, 170)
+	color: rgb(51, 136, 170);
 }
 
 .hljs-emphasis {
-	font-style: italic
+	font-style: italic;
 }
 
 .hljs-strong {
-	font-weight: 700
+	font-weight: 700;
 }
