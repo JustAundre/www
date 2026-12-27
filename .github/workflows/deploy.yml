@@ -26,10 +26,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - uses: actions/setup-go@v5
+        with:
+          go-version-target: "1.22"
 
       - name: Install dependencies
         run: |
-          pip install css-html-js-minify requests
+          pip install requests &
+          go install github.com/tdewolff/minify/v2/cmd/minify@v2.25.0 &
+          wait
 
       - name: Configure Git
         run: |
@@ -38,13 +43,20 @@ jobs:
 
       - name: Generate indexes and cards
         run: |
-          ./.github/workflows/index-gen.sh docs/projects docs/indexes '  '
-          ./.github/workflows/aggregation/projects.py
-          ./.github/workflows/aggregation/guides.py
+          ./.github/workflows/index-gen.sh docs/projects docs/indexes '  ' &
+          ./.github/workflows/aggregation/projects.py &
+          ./.github/workflows/aggregation/guides.py &
+          wait
 
       - name: Minify
         run: |
-          css-html-js-minify --overwrite --multiple ./
+          minify -r -o ./ ./
+          while IFS= read -r -d '' img; do {
+            cwebp -near_lossless 70 -m 6 "${img}" -o "${img}"
+          } & done < <(
+            find static/media -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.tif" -o -iname "*.tiff" \) -print0
+          )
+          wait
 
       - name: Publish to min
         run: |
