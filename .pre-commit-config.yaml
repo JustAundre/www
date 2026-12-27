@@ -1,3 +1,6 @@
+default_install_hook_types: [pre-commit, commit-msg]
+default_stages: [pre-commit]
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -6,18 +9,20 @@ repos:
       - id: end-of-file-fixer
       - id: check-yaml
       - id: check-json
-      - id: check-xml
       - id: check-case-conflict
       - id: check-shebang-scripts-are-executable
       - id: check-executables-have-shebangs
+      - id: check-symlinks
+      - id: check-merge-conflict
+      - id: check-added-large-files
       - id: destroyed-symlinks
+      - id: detect-private-key
 
   - repo: https://github.com/rbubley/mirrors-prettier
     rev: v3.10.3
     hooks:
       - id: prettier
         args: [--write]
-        stages: [pre-commit]
 
   - repo: https://github.com/shellcheck-py/shellcheck-py
     rev: v0.12.0.1
