@@ -4,7 +4,7 @@ Team 5 — Johnlee's Strongest Soliders
 
 2026 December 5th, 10 AM.
 
-![Team Logo](./assets/Team%20Logo.png)
+![Team Logo](/static/media/Team%20Logo.webp)
 
 ## Firewall Logs
 
@@ -26,7 +26,7 @@ Team 5 — Johnlee's Strongest Soliders
   - [ ] Concerning
   - [ ] Intense
 
-![image-20261205093424564](./assets/image-20261205093424564.png)
+![image-20261205093424564](/static/media/image-20261205093424564.webp)
 
 DNS isn’t a service that should generally be accessible to the public—however, the more interesting part is that these requests allegedly come from an IP on our address range. Even more concerning is how we have no access, visibility or knowledge of this server or its purpose. Previously, before the attack phase, we found out this same address was enrolled as a domain controller; and was removed because it was not a documented server nor could we validate it ourselves. This is likely a Red Team backdoor.
 
@@ -51,7 +51,7 @@ DNS isn’t a service that should generally be accessible to the public—howeve
   - [ ] Concerning
   - [ ] Intense
 
-  ![image-20261205085043844](./assets/image-20261205085043844.png)
+  ![image-20261205085043844](/static/media/image-20261205085043844.webp)
 
   These attempts to access non-existent SMB shares are likely Red Team attempting to access the now-removed SMB back-doors planted across the servers. Luckily, they were both removed and blocked by the network firewall.
 
@@ -126,7 +126,7 @@ Port 389 is LDAP, and no servers host an LDAP service aside from our 2 domain co
   - [ ] Concerning
   - [ ] Intense
 
-![Image](./assets/image.webp)
+![Image](/static/media/image.webp)
 
 The queried user does not exist and neither does the domain; our hypothesis is that Red Team is just “testing the waters” to see what works and to better gauge where we are and our security posture. We know the authentication attempt failed despite being labeled “Logon” because of the details tab which provided a status code for the event, and the code definition is an error.
 

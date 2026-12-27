@@ -17,27 +17,27 @@
 
 Find your role in the left column. If you are unsure of your role, ask your IT Administrator.
 
-| Role | Web Store | Employee Remote Desktop (RDP server) | Company Share (`S:\`) | Database (SSMS) |
-| -- | -- | -- | -- | -- |
-| Customer | Shop, place orders, view your own orders | No | No | No |
-| Warehouse Worker | View the order queue, move orders forward, see exact stock counts | Yes | No | No |
-| Warehouse Manager | Everything a Warehouse Worker can do, plus add products, change stock & cancel new orders | Yes | Full access, including `BossesLogs` | Read & write records |
-| CEO | View every customer's orders | Yes | Read & write | No |
-| IT Administrator | Everything | Yes, plus every other server | Full access | Full administrator |
+| Role              | Web Store                                                                                 | Employee Remote Desktop (RDP server) | Company Share (`S:\`)               | Database (SSMS)      |
+| ----------------- | ----------------------------------------------------------------------------------------- | ------------------------------------ | ----------------------------------- | -------------------- |
+| Customer          | Shop, place orders, view your own orders                                                  | No                                   | No                                  | No                   |
+| Warehouse Worker  | View the order queue, move orders forward, see exact stock counts                         | Yes                                  | No                                  | No                   |
+| Warehouse Manager | Everything a Warehouse Worker can do, plus add products, change stock & cancel new orders | Yes                                  | Full access, including `BossesLogs` | Read & write records |
+| CEO               | View every customer's orders                                                              | Yes                                  | Read & write                        | No                   |
+| IT Administrator  | Everything                                                                                | Yes, plus every other server         | Full access                         | Full administrator   |
 
 ## Remote Login
 
 ### Server Info
 
-| Hostname | FQDN                     | Internal IP    | External IP  | Services         | Intended Users |
-| -------- | ------------------------ | -------------- | ------------ | ---------------- | -- |
-| `OPN`    | `opn.team5.isucdc.com`   | `192.168.1.1`  | `65.5.53.1`  | Network Firewall | Blue Team |
-| `AD`     | `ad.team5.isucdc.com`    | `192.168.1.10` | `65.5.53.10` | RDP, LDAP        | IT Administrators only |
+| Hostname | FQDN                     | Internal IP    | External IP  | Services         | Intended Users                                                                      |
+| -------- | ------------------------ | -------------- | ------------ | ---------------- | ----------------------------------------------------------------------------------- |
+| `OPN`    | `opn.team5.isucdc.com`   | `192.168.1.1`  | `65.5.53.1`  | Network Firewall | Blue Team                                                                           |
+| `AD`     | `ad.team5.isucdc.com`    | `192.168.1.10` | `65.5.53.10` | RDP, LDAP        | IT Administrators only                                                              |
 | `FILES`  | `files.team5.isucdc.com` | `192.168.1.20` | `65.5.53.20` | RDP, SMB         | Reached automatically through the RDP server. IT Administrators may log in directly |
-| `DB`     | `db.team5.isucdc.com`    | `192.168.1.30` | `65.5.53.30` | RDP, MS SQL      | Warehouse Managers (through SSMS), IT Administrators |
-| `WWW`    | `www.team5.isucdc.com`   | `192.168.1.40` | `65.5.53.40` | RDP, HTTP        | Everyone, in a web browser |
-| `RDP`    | `rdp.team5.isucdc.com`   | `192.168.1.50` | `65.5.53.50` | RDP              | CEO, Warehouse Workers, Warehouse Managers, IT Administrators |
-| `DC`     | `dc.team5.isucdc.com`    | `192.168.1.70` | `65.5.53.70` | LDAP             | Blue Team |
+| `DB`     | `db.team5.isucdc.com`    | `192.168.1.30` | `65.5.53.30` | RDP, MS SQL      | Warehouse Managers (through SSMS), IT Administrators                                |
+| `WWW`    | `www.team5.isucdc.com`   | `192.168.1.40` | `65.5.53.40` | RDP, HTTP        | Everyone, in a web browser                                                          |
+| `RDP`    | `rdp.team5.isucdc.com`   | `192.168.1.50` | `65.5.53.50` | RDP              | CEO, Warehouse Workers, Warehouse Managers, IT Administrators                       |
+| `DC`     | `dc.team5.isucdc.com`    | `192.168.1.70` | `65.5.53.70` | LDAP             | Blue Team                                                                           |
 
 Employees should almost always log in to the **RDP server** (`64.5.53.50`). The other servers are for IT Administrators.
 
@@ -47,14 +47,14 @@ Employees should almost always log in to the **RDP server** (`64.5.53.50`). The 
 
 1. In the **Computer** box, type the server IP (for most employees, `64.5.53.50`) & click **Connect**.
 
-  ![Remote Desktop Connection window with the Computer box filled in](./assets/Opening%20RDP.png)
+![Remote Desktop Connection window with the Computer box filled in](/static/media/Opening%20RDP.webp)
 
 1. A window titled **Enter your credentials** appears.
    - If it already shows a name, click **More choices**, then **Use a different account**.
    - Type your username as `TEAM5\username`.
    - Type your password & click **OK**.
 
-1. A warning may say *"The identity of the remote computer cannot be verified."* Click **Yes** to continue.
+1. A warning may say _"The identity of the remote computer cannot be verified."_ Click **Yes** to continue.
 
 1. The remote desktop opens. To leave, click the **X** on the blue bar at the top of the screen.
 
@@ -66,7 +66,7 @@ Employees should almost always log in to the **RDP server** (`64.5.53.50`). The 
 
 1. In the bar at the top of the window, make sure the drop-down on the left says **RDP**. Type the server IP (for most employees, `64.5.53.50`) & press [ENTER].
 
-![Filling out credentials in Remmina](./assets/image.png)
+![Filling out credentials in Remmina](/static/media/image.webp)
 
 1. When asked, fill in:
 
@@ -98,7 +98,7 @@ CEOs, Warehouse Managers & IT Administrators get the `S:\` drive automatically w
 
 If you do not see the **S:** drive, log out & log back in. If it is still missing, contact your IT Administrator.
 
-![Windows with File Explorer open, showing the S drive](./assets/drive.png)
+![Windows with File Explorer open, showing the S drive](/static/media/drive.webp)
 
 ### Boss's Log (Warehouse Managers)
 
@@ -108,7 +108,7 @@ Boss's Log is a web page that the system updates automatically. It lists product
 1. Open the **BossesLogs** folder. [VERIFY: confirm the exact folder name & file name of the log]
 1. Double-click the log file to open it in your web browser.
 
-![Windows with File Explorer open, showing the Bosses Log file](./assets/image-3.png)
+![Windows with File Explorer open, showing the Bosses Log file](/static/media/image-3.webp)
 
 ### The Database in SSMS (Warehouse Managers & IT Administrators)
 
@@ -121,7 +121,7 @@ Boss's Log is a web page that the system updates automatically. It lists product
 1. On the left, expand **Databases**, then **WebStore**, then **Tables**.
 1. To view or edit records, right-click a table (for example `dbo.Products`) & choose **Select Top 1000 Rows** or **Edit Top 200 Rows**.
 
-![SSMS Connect to Server window](./assets/Connecting%20to%20SQL.png)
+![SSMS Connect to Server window](/static/media/Connecting%20to%20SQL.webp)
 
 ## Web Store Guide
 
@@ -140,14 +140,14 @@ The menu bar across the top of every page shows the following:
 - Sign Up
 - Sign In
 
-After you sign in, "*Sign Up*" & "*Sign In*" are substituted by:
+After you sign in, "_Sign Up_" & "_Sign In_" are substituted by:
 
 - Cart
 - Orders
 - Sign Out
 
-![Image of not being signed into our Webstore](./assets/image-1.png)
-![Image of header after signing in](./assets/image-2.png)
+![Image of not being signed into our Webstore](/static/media/image-1.webp)
+![Image of header after signing in](/static/media/image-2.webp)
 
 ### Creating an Account (new customers)
 
@@ -158,7 +158,7 @@ After you sign in, "*Sign Up*" & "*Sign In*" are substituted by:
    - **Password:** at least 8 characters
    - **Email**, **Address**, **City**, **State** & **PostalCode**
 1. Click the **Sign Up** button at the bottom.
-1. If you see *"Could not create the account"*, try a different username or a longer password.
+1. If you see _"Could not create the account"_, try a different username or a longer password.
    If it still fails, contact support.
 
 ### Creating an Account (New Customers)
@@ -170,5 +170,5 @@ After you sign in, "*Sign Up*" & "*Sign In*" are substituted by:
    - **Password:** at least 8 characters
    - **Email**, **Address**, **City**, **State** & **PostalCode**
 1. Click the **Sign Up** button at the bottom.
-1. If you see *"Could not create the account"*, try a different username or a longer password.
+1. If you see _"Could not create the account"_, try a different username or a longer password.
    If it still fails, contact support.
