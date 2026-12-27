@@ -17,7 +17,11 @@ let focus = 1;
 //
 //
 function unixDatify(unixSeconds) {
-	return new Date(unixSeconds * 1000).toLocaleDateString(undefined, {month: "short", day: "numeric", year: "numeric"});
+	return new Date(unixSeconds * 1000).toLocaleDateString(undefined, {
+		month: "short",
+		day: "numeric",
+		year: "numeric",
+	});
 }
 //
 //
@@ -35,7 +39,10 @@ function setOptionalLink(element, href, text) {
 function renderMarkdown(parent, markdown = "") {
 	if (!parent) return;
 	const html = marked.parse(markdown) || markdown;
-	if (typeof parent.setHTML === "function" && typeof sanitizer !== "undefined") {
+	if (
+		typeof parent.setHTML === "function" &&
+		typeof sanitizer !== "undefined"
+	) {
 		parent.setHTML(html, {sanitizer});
 	} else {
 		parent.textContent = markdown;
@@ -67,7 +74,11 @@ function buildCard(cardData, index, totalCount, template) {
 			titleElement.textContent = titleText;
 		}
 	}
-	setOptionalLink(card.querySelector(".links .license"), cardData.licenseUrl, cardData.licenseName);
+	setOptionalLink(
+		card.querySelector(".links .license"),
+		cardData.licenseUrl,
+		cardData.licenseName,
+	);
 	setOptionalLink(card.querySelector(".links .source"), cardData.sourceUrl);
 	setOptionalLink(card.querySelector(".links .wiki"), cardData.wikiUrl);
 	if (releaseElement && cardData.creationTimestamp !== undefined) {
@@ -84,7 +95,8 @@ function buildCard(cardData, index, totalCount, template) {
 //
 async function cardRefetch(parent, active) {
 	const template =
-		document.getElementById(`${active}-card-template`) ?? document.getElementById("default-card-template");
+		document.getElementById(`${active}-card-template`) ??
+		document.getElementById("default-card-template");
 	if (!template) {
 		console.warn(`No card template found for "${active}" or default.`);
 		return;
@@ -93,7 +105,9 @@ async function cardRefetch(parent, active) {
 	try {
 		const response = await fetch(`/data/${active}.json`);
 		if (!response.ok) {
-			throw new Error(`HTTP ${response.status} while fetching: /data/${active}.json`);
+			throw new Error(
+				`HTTP ${response.status} while fetching: /data/${active}.json`,
+			);
 		}
 		data = await response.json();
 	} catch (err) {
@@ -105,7 +119,9 @@ async function cardRefetch(parent, active) {
 		return;
 	}
 	parent.setAttribute("data-directory", active);
-	const nextCards = data.map((cardData, index) => buildCard(cardData, index, data.length, template));
+	const nextCards = data.map((cardData, index) =>
+		buildCard(cardData, index, data.length, template),
+	);
 	parent.replaceChildren(...nextCards);
 }
 //
@@ -114,16 +130,23 @@ function listenerReset(parent) {
 	for (const element of parent.querySelectorAll(".divergent-accent")) {
 		element.addEventListener("mouseenter", () => {
 			if (root.getAttribute("data-motion") == "true") {
-				root.style.setProperty("--accent-hue", element.style.getPropertyValue("--accent-hue"));
+				root.style.setProperty(
+					"--accent-hue",
+					element.style.getPropertyValue("--accent-hue"),
+				);
 			}
 		});
-		element.addEventListener("mouseleave", () => root.style.removeProperty("--accent-hue"));
+		element.addEventListener("mouseleave", () =>
+			root.style.removeProperty("--accent-hue"),
+		);
 	}
 }
 //
 //
 function shifter(offset) {
-	const target = document.querySelector(`#tabs > :nth-child(${focus + offset})`);
+	const target = document.querySelector(
+		`#tabs > :nth-child(${focus + offset})`,
+	);
 	if (target) {
 		target.scrollIntoView();
 		focus += offset;
@@ -152,7 +175,10 @@ for (const active of tabs) {
 	//
 	// Disable non-functional entries
 	(async function () {
-		const check = await fetch(`/data/${active.getAttribute("data-directory")}.json`, {method: "HEAD"});
+		const check = await fetch(
+			`/data/${active.getAttribute("data-directory")}.json`,
+			{method: "HEAD"},
+		);
 		if (check.ok) {
 			active.removeAttribute("disabled");
 		}

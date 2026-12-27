@@ -14,5 +14,5 @@
 	"trailingComma": "all",
 	"useTabs": true,
 	"vueIndentScriptAndStyle": true,
-	"printWidth": 120
+	"printWidth": 80
 }

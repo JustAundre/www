@@ -30,6 +30,7 @@ METADATA-->
 > Also avoid using `[a-Z]` because lowercase characters come _after_ uppercase characters in the ASCII table.
 
 - `[` and `]` - Open and close a "_character set_": match a set of characters.
+
   - `[x1@]` - Match a character that is x, 1 or @.
   - `[^x1@]` - Match any character that is NOT x, 1 or @.
   - `[a-z]` - Match any lowercase character a through z.
@@ -38,20 +39,25 @@ METADATA-->
   - `[a-z0-9]` - You can do multiple sets in a character set.
 
 - `.` - A period.
+
   - Match all characters with the sole exception of a newline.
 
 - `\s` - A backslashed lowercase `S`.
+
   - Match all _whitespace_ characters. Capitalize to match all non-whitespace.
 
 - `\w` - A backslashed lowercase `W`, indifferent to `[a-zA-Z0-9_]`.
+
   - Match a character of the standard English alphabetic, a number or underscore `_`.
   - Capitalize to match anything that doesn't match the preceding criteria.
 
 - `\d` - A backslashed lowercase `D`.
+
   - Match any digit, similar to `[0-9]`.
   - Capitalize to match non-digits.
 
 - `\b` A backslashed lowercase `B`.
+
   - Match a word boundary; where a word starts and ends.
   - `\bTEST\b`: match the word `TEST` with no surrounding word-type characters.
 
@@ -61,6 +67,7 @@ METADATA-->
 ## Quantifiers
 
 - `{n₁,n₂}` - `n₁` to `n₂` amounts of the preceding selector, where `n₁` and `n₂` are _non-negative integers_.
+
   - `a{1,3}`: match lowercase A 1 to 3 times.
   - `abc{1,3}`: match lowercase C 1 to 3 times.
   - `(abc){1,3}`: match all-lowercase "abc" 1 to 3 times.

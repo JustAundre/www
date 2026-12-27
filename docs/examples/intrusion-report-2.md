@@ -13,9 +13,11 @@ Team 5 — Johnlee's Strongest Soliders
 Red Team continues their noise on our network, probing for services on our address range.
 
 - Target user(s):
+
   - N/A
 
 - Target Server(s):
+
   - [*] AD
   - [*] FILES
   - [*] DB

@@ -59,12 +59,15 @@ switchTabs.addEventListener("click", () => {
 //
 // Rendering
 //
-const query = new URLSearchParams(window.location.search).get("q") || "status/400.md",
+const query =
+		new URLSearchParams(window.location.search).get("q") || "status/400.md",
 	querySplit = query.split("/");
 (async function () {
 	// Fetch & render document
 	try {
-		const contentURL = (await statusChk(`${window.location.origin}/docs/${query}`)).url,
+		const contentURL = (
+				await statusChk(`${window.location.origin}/docs/${query}`)
+			).url,
 			contentResponse = await fetch(contentURL),
 			contentMD = await contentResponse.text();
 		blog.setHTML(marked.parse(contentMD), {sanitizer});
@@ -74,7 +77,10 @@ const query = new URLSearchParams(window.location.search).get("q") || "status/40
 	//
 	// Fetch & render index
 	try {
-		const indexURL = querySplit[0] === "projects" ? `${window.location.origin}/docs/indexes/${querySplit[1]}.md` : null;
+		const indexURL =
+			querySplit[0] === "projects"
+				? `${window.location.origin}/docs/indexes/${querySplit[1]}.md`
+				: null;
 		if (indexURL && (await statusChk(indexURL)).ok) {
 			indexResponse = await fetch(indexURL);
 			indexContent = await indexResponse.text();
@@ -98,7 +104,10 @@ const query = new URLSearchParams(window.location.search).get("q") || "status/40
 		}
 		let tocMD = "";
 		for (element of blog.querySelectorAll("h1, h2, h3, h4, h5, h6")) {
-			tocMD += `${"  ".repeat(element.tagName.charAt(1))}` + " - " + `[${element.textContent}](#${element.id})\n`;
+			tocMD +=
+				`${"  ".repeat(element.tagName.charAt(1))}` +
+				" - " +
+				`[${element.textContent}](#${element.id})\n`;
 		}
 		tocHTML = Document.parseHTML(marked.parse(tocMD), {sanitizer});
 		tocHeader.after(...tocHTML.body.childNodes);

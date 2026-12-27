@@ -11,9 +11,11 @@ Team 5 — Johnlee's Strongest Soliders
 ### DNS Calls from Suspicious Server
 
 - Target user(s):
+
   - N/A
 
 - Target Server(s):
+
   - [*] AD
   - [ ] FILES
   - [ ] DB

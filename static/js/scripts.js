@@ -10,7 +10,11 @@ document.addEventListener("DOMContentLoaded", () => {
 	if (typeof marked == "object") {
 		marked.setOptions({gfm: true, breaks: true});
 		marked.use(window.markedGfmHeadingId.gfmHeadingId());
-		marked.use(window.markedAlert.default ? window.markedAlert.default() : window.markedAlert());
+		marked.use(
+			window.markedAlert.default
+				? window.markedAlert.default()
+				: window.markedAlert(),
+		);
 	}
 });
 //

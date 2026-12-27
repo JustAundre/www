@@ -50,6 +50,7 @@ Employees should almost always log in to the **RDP server** (`64.5.53.50`). The 
 ![Remote Desktop Connection window with the Computer box filled in](/static/media/Opening%20RDP.webp)
 
 1. A window titled **Enter your credentials** appears.
+
    - If it already shows a name, click **More choices**, then **Use a different account**.
    - Type your username as `TEAM5\username`.
    - Type your password & click **OK**.
