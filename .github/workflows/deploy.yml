@@ -32,9 +32,12 @@ jobs:
 
       - name: Install dependencies
         run: |
-          pip install requests &
-          go install github.com/tdewolff/minify/v2/cmd/minify@v2.25.0 &
-          wait
+          pids=()
+          pip install requests & pids+=($!)
+          go install github.com/tdewolff/minify/v2/cmd/minify@v2.25.0 & pids+=($!)
+          for pid in "${pids[@]}"; do
+            wait "${pid}"
+          done
 
       - name: Configure Git
         run: |
@@ -42,11 +45,16 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
 
       - name: Generate indexes and cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          ./.github/workflows/index-gen.sh docs/projects docs/indexes '  ' &
-          ./.github/workflows/aggregation/projects.py &
-          ./.github/workflows/aggregation/guides.py &
-          wait
+          pids=()
+          ./.github/workflows/index-gen.sh docs/projects docs/indexes '  ' & pids+=($!)
+          ./.github/workflows/aggregation/projects.py & pids+=($!)
+          ./.github/workflows/aggregation/guides.py & pids+=($!)
+          for pid in "${pids[@]}"; do
+            wait "${pid}"
+          done
 
       - name: Minify
         run: |

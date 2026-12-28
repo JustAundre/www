@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import json
+import os
 import re
 import sys
 
@@ -24,9 +25,11 @@ with open(path, "r", encoding="utf-8") as file:
 	#
 	# Aggregate additional data
 	for project in metadata:
+
 		response = requests.get(
 			f"https://api.github.com/repos/{project['owner']}/{project['repository']}",
 			timeout=10,
+			headers={"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}"},
 		)
 		response.raise_for_status()
 		volatile_metadata = response.json()
