@@ -54,8 +54,8 @@ function buildSetting(setting) {
 		config[name] = type === "slider" ? control.valueAsNumber : control.value;
 		commitConfig();
 	});
-	row.append(label, control, hint);
-	lucide.createIcons({root: row});
+	row.append(label, hint, control);
+	lucide.createIcons({root: label});
 	return row;
 }
 //
