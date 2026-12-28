@@ -1,0 +1,38 @@
+name: Update Submodules
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          submodules: recursive
+
+      - name: Configure Git
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+      - name: Update all submodules
+        run: |
+          git submodule update --remote --recursive
+
+      - name: Publish to main
+        run: |
+          git add -A
+          git fetch --depth=1 origin min && git diff --cached --quiet FETCH_HEAD && exit 0
+          git commit -m "bump: wikipedia submodules"
+          git push origin main
