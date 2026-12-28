@@ -34,9 +34,9 @@ html,
 }
 
 html {
-	background: var(--bg-1);
-	outline-color: var(--accent);
 	font-family: var(--font-stack-base);
+	outline-color: var(--accent);
+	background: var(--bg-1);
 	background: var(--bg-1);
 	&[data-motion="true"] {
 		transition: --accent-hue 2500ms ease-out;
@@ -50,8 +50,8 @@ html {
 }
 
 body {
-	color: var(--text-1);
 	font-family: var(--font-stack-base);
+	color: var(--text-1);
 }
 
 a {
@@ -59,6 +59,9 @@ a {
 	&:hover,
 	&:focus-visible {
 		color: var(--accent);
+	}
+	&:not([href]) {
+		display: none;
 	}
 }
 
@@ -71,8 +74,8 @@ a {
 }
 
 .subtext {
-	color: var(--text-2);
 	font-size: 0.9em;
+	color: var(--text-2);
 }
 
 .rerender {
@@ -81,99 +84,96 @@ a {
 
 .divider {
 	display: inline-block;
-	height: 0.8em;
 	width: 0.1em;
-	border-radius: 9e9px;
-	background-color: var(--bg-3);
+	height: 0.8em;
 	margin: auto 0;
+	background-color: var(--bg-3);
+	border-radius: 9e9px;
 }
 
 .lucide {
+	display: inline-block;
 	width: 1em;
 	height: 1em;
-	display: inline-block;
 }
 
 button,
 a:has(> svg) {
 	display: flex;
-	justify-content: center;
 	align-items: center;
+	justify-content: center;
+	padding: 0.25em 0.5em;
+	text-align: center;
+	text-decoration: none;
 	background-color: var(--bg-2);
-	border-radius: 9e9px;
 	border: 2px solid;
 	border-color: var(--bg-3);
-	padding: 0.25em 0.5em;
-	text-decoration: none;
-	text-align: center;
+	border-radius: 9e9px;
 	[data-motion="true"] & {
-		transition-duration: 65ms;
 		transition-timing-function: linear;
+		transition-duration: 65ms;
 		transition-property: color, border-color, background-color;
 	}
 	&:not([disabled]) {
 		&:hover,
 		&:focus {
-			cursor: pointer;
 			color: var(--accent);
+			cursor: pointer;
 		}
 		&:active {
-			border-color: var(--accent);
 			background-color: var(--bg-3);
+			border-color: var(--accent);
 		}
 		&[aria-current] {
 			border-color: var(--accent);
 		}
 	}
 	&[disabled] {
-		scale: 0.8;
 		opacity: 0.6;
-	}
-}
-
-@keyframes title-collapse {
-	50% {
-		opacity: 0;
-	}
-	100% {
-		opacity: 0;
-		font-size: 0;
+		scale: 0.8;
 	}
 }
 
 header {
-	width: 100%;
-	height: 100%;
 	display: flex;
 	flex-direction: row;
+	gap: 0.5em;
 	align-content: center;
+	width: 100%;
+	height: 100%;
 	padding: 0.25em 4em;
 	font-size: 1.5em;
-	@media (max-width: 64ch) {
+	@media (max-width: 64rch) {
 		padding: 0.5em;
 	}
-	@media (max-height: 28ch) {
-		font-size: 1em;
+	@media (max-width: 48rch) or (max-height: 28rch) {
 		padding: 0.25em;
+		font-size: 1em;
 	}
-	gap: 0.5em;
 	> h1 {
 		display: flex;
-		align-items: center;
 		flex-direction: row;
 		flex-wrap: nowrap;
-		font-family: "Waterfall", Times;
-		margin: 0 auto 0 0;
+		align-items: center;
 		height: 100%;
+		margin: 0 auto 0 0;
+		font-family: "Waterfall", Times;
 		.subtext {
-			font-size: 60%;
-			opacity: 1;
 			overflow-x: visible;
+			font-size: 0;
 			text-wrap: nowrap;
-			[data-motion="true"] & {
-				animation: title-collapse 2s ease;
-				animation-fill-mode: forwards;
-				animation-delay: 2s;
+			opacity: 0;
+			transition:
+				1500ms font-size ease,
+				750ms opacity ease;
+			transition-delay: 2s;
+			@media (min-width: 48rch) {
+				[data-motion="true"] & {
+					@starting-style {
+						font-size: 60%;
+						opacity: 1;
+					}
+				}
 			}
 		}
 	}

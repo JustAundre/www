@@ -15,9 +15,9 @@ body {
 main,
 footer {
 	display: none;
+	padding: 0.5em;
 	opacity: 0;
 	translate: 0 128px;
-	padding: 0.5em;
 }
 
 main {
@@ -41,13 +41,13 @@ main {
 
 main:not([hidden]),
 main:not([hidden]) ~ footer {
+	display: initial;
+	opacity: 1;
+	translate: 0 0px;
 	transition:
 		opacity 1s ease,
 		translate 1.5s ease,
 		display 1.5s ease allow-discrete;
-	display: initial;
-	opacity: 1;
-	translate: 0 0px;
 }
 
 footer {
@@ -81,11 +81,11 @@ h3 {
 
 h2:after {
 	display: block;
-	margin: 0 auto;
-	border-bottom: 1px solid var(--text-1);
 	width: 100px;
 	height: 1px;
+	margin: 0 auto;
 	content: "";
+	border-bottom: 1px solid var(--text-1);
 }
 
 h1 + h2,
@@ -118,8 +118,8 @@ ul {
 }
 
 blockquote {
-	border-left: 1px solid gray;
 	padding: 0.5rem calc(10rem / 9) 0 1rem;
+	border-left: 1px solid gray;
 }
 
 blockquote,
@@ -137,28 +137,28 @@ a img {
 }
 
 hr {
+	height: 1px;
 	margin: 2em 0;
+	color: #333;
 	border-top: solid 1px #333;
 	border-right: 0;
 	border-bottom: none;
 	border-left: 0;
-	height: 1px;
-	color: #333;
 }
 
 /* Tables */
 table {
-	margin: 0 auto calc(4rem / 3) auto;
 	max-width: 100%;
+	margin: 0 auto calc(4rem / 3) auto;
 }
 
 table th,
 table td {
-	vertical-align: top;
-	border-top: 1px solid var(--text-1);
+	max-width: 16rch;
 	padding: 0.5rem;
 	line-height: calc(4rem / 3);
-	max-width: 16rch;
+	vertical-align: top;
+	border-top: 1px solid var(--text-1);
 	@media (min-width: 72rch) {
 		max-width: 24rch;
 	}
@@ -188,14 +188,14 @@ table tbody + tbody {
 
 /* Scrollbars */
 ::-webkit-scrollbar {
-	background-color: transparent;
-	padding-right: 10px;
 	width: 8px;
+	padding-right: 10px;
+	background-color: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-	border-radius: 4px;
 	background-color: #555 !important;
+	border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -205,21 +205,21 @@ table tbody + tbody {
 /* Icons */
 .octicon {
 	display: inline-block;
-	vertical-align: text-bottom;
-	fill: currentColor;
 	margin-right: 0.5rem;
 	overflow: visible;
+	vertical-align: text-bottom;
+	fill: currentColor;
 }
 
 /* Inline Code Elements */
 code,
 tt {
-	margin: 0;
-	border-radius: 6px;
 	padding: 0.2em 0.4em;
-	font-size: 90%;
+	margin: 0;
 	font-family: var(--font-stack-mono);
+	font-size: 90%;
 	white-space: break-spaces;
+	border-radius: 6px;
 }
 
 code br,
@@ -228,67 +228,67 @@ tt br {
 }
 
 input[type="checkbox"] {
-	appearance: none;
-	-webkit-appearance: none;
-	width: 1em;
-	height: 1em;
-	border-radius: 0.25em;
-	outline: none;
 	display: inline-grid;
 	place-content: center;
-	transition: all 0.2s ease;
+	width: 1em;
+	height: 1em;
+	-webkit-appearance: none;
+	appearance: none;
+	outline: none;
 	background-color: var(--bg-2);
 	border: var(--bg-3) 2px solid;
+	border-radius: 0.25em;
 	translate: 0px 2px;
+	transition: all 0.2s ease;
 	&:not([disabled]) {
 		cursor: pointer;
 	}
 	&:checked::after {
 		font-family: lucide;
-		content: "\e06c";
 		color: var(--text-2);
+		content: "\e06c";
 	}
 }
 
 pre {
-	border-radius: 1em;
-	padding: 1rem;
 	width: 100%;
+	padding: 1rem;
 	font-family: var(--font-stack-mono);
+	border-radius: 1em;
 
 	code {
-		background-color: unset;
 		padding: unset;
+		background-color: unset;
 	}
 }
 
 pre,
 code {
-	border: var(--bg-3) dashed 2px;
-	background-color: var(--bg-2);
-	white-space: pre-wrap;
 	word-break: normal;
 	overflow-wrap: break-word;
 	tab-size: 4;
+	white-space: pre-wrap;
+	background-color: var(--bg-2);
+	border: var(--bg-3) dashed 2px;
 }
 
 pre code,
 pre tt {
 	display: inline;
-	margin: 0;
-	border: 0;
-	background-color: transparent;
 	padding: 0;
+	margin: 0;
 	line-height: inherit;
+	background-color: transparent;
+	border: 0;
 }
 
 .markdown-alert {
-	margin-bottom: 1rem;
-	background: linear-gradient(to right, color-mix(var(--accent) 5%, transparent), transparent);
-	border-radius: 0.5em;
-	border-left: 0.25em solid var(--accent);
 	padding: 0.5rem 1rem;
+	margin-bottom: 1rem;
 	color: inherit;
+	background: linear-gradient(to right, color-mix(var(--accent) 5%, transparent), transparent);
+	border-left: 0.25em solid var(--accent);
+	border-radius: 0.5em;
 	> :first-child {
 		margin-top: 0;
 	}
@@ -296,10 +296,10 @@ pre tt {
 		margin-bottom: 0;
 	}
 	.markdown-alert-title {
-		color: var(--accent);
-		font-weight: var(--base-text-weight-medium, 500);
 		display: flex;
 		align-items: center;
+		font-weight: var(--base-text-weight-medium, 500);
+		color: var(--accent);
 	}
 	&.markdown-alert-note {
 		--accent-hue: 250;
@@ -367,8 +367,8 @@ footer {
 
 .hljs-section,
 .hljs-title {
-	color: rgb(136, 0, 0);
 	font-weight: 700;
+	color: rgb(136, 0, 0);
 }
 
 .hljs-link,

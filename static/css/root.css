@@ -5,10 +5,10 @@ html {
 body {
 	display: grid;
 	grid-template-rows: 3.5em 3em 1fr;
+	height: 100dvh;
 	@media (max-height: 28ch) {
 		grid-template-rows: 2em 2.5em 1fr;
 	}
-	height: 100dvh;
 }
 
 ul {
@@ -18,15 +18,16 @@ ul {
 #tabs {
 	display: flex;
 	flex-direction: row;
-	overflow-x: auto;
-	padding: 0.5em 3em;
 	flex-wrap: nowrap;
 	width: 100%;
+	padding: 0.5em 3em;
+	overflow-x: auto;
 	list-style: none;
 	> li > button {
-		text-wrap: nowrap;
 		width: 10ch;
 		min-width: fit-content;
+		height: 100%;
+		text-wrap: nowrap;
 		&:not(:last-child) {
 			margin-right: 1em;
 		}
@@ -37,55 +38,39 @@ ul {
 }
 
 #card-grid {
-	list-style: none;
 	display: flex;
 	flex-direction: row;
 	flex-wrap: wrap;
-	overflow: auto;
-	margin: 0.5em 3em;
-	padding: 1em;
 	gap: 2ch;
-	@media (max-height: 28ch) or (max-width: 52ch) {
-		padding: unset;
-		margin: unset;
-		gap: unset;
-	}
+	padding: 1em;
+	margin: 0.5em 3em;
+	overflow: auto;
+	list-style: none;
 	> .card {
 		display: flex;
 		flex-direction: column;
-		border-radius: 1em;
-		border: var(--accent) 2px dashed;
-		background: var(--bg-2);
 		width: 48ch;
 		height: fit-content;
 		min-height: 24ch;
-		margin: auto;
 		padding: 1em;
+		margin: auto;
+		background: var(--bg-2);
+		border: var(--accent) 2px dashed;
+		border-radius: 1em;
 		[data-motion="true"] & {
 			@starting-style {
 				opacity: 0;
 				transform: translateY(50%) scale(0.8);
 			}
-			transition-duration: 500ms;
-			transition-timing-function: ease-out;
-			transition-property: opacity, transform;
+			@media (max-height: 28rch) {
+				@starting-style {
+					transform: translateX(50%);
+				}
+			}
 			transition-delay: var(--data-interval);
-		}
-		@media (max-height: 28ch) or (max-width: 52ch) {
-			width: 100%;
-			min-height: 24ch;
-			padding: 0.5em;
-			margin: unset;
-			&:not(:first-of-type) {
-				border-top: unset;
-			}
-			&:not(:last-of-type) {
-				border-bottom: unset;
-			}
-			border-radius: unset;
-		}
-		@media (max-width: 48ch) {
-			font-size: 1rem;
+			transition-timing-function: ease-out;
+			transition-duration: 500ms;
+			transition-property: opacity, transform;
 		}
 		h2 {
 			text-align: center;
@@ -98,8 +83,8 @@ ul {
 	&[data-directory="projects"] > .card {
 		.links {
 			display: flex;
-			justify-content: space-evenly;
 			flex-direction: row;
+			justify-content: space-evenly;
 			@media (max-width: 52ch) {
 				flex-direction: column;
 				.divider {
@@ -111,14 +96,32 @@ ul {
 	&[data-directory="guides"] > .card {
 		.dates {
 			display: flex;
-			justify-content: space-evenly;
 			flex-direction: row;
+			justify-content: space-evenly;
 			@media (max-width: 52ch) {
 				flex-direction: column;
 				.divider {
 					display: none;
 				}
 			}
+		}
+	}
+	@media (max-height: 28rch) or (max-width: 48rch) {
+		gap: unset;
+		padding: unset;
+		margin: unset;
+		> .card {
+			width: 100%;
+			min-height: 24ch;
+			padding: 0.5em;
+			margin: unset;
+			&:not(:first-of-type) {
+				border-top: unset;
+			}
+			&:not(:last-of-type) {
+				border-bottom: unset;
+			}
+			border-radius: unset;
 		}
 	}
 }
